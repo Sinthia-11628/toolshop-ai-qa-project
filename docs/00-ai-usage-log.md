@@ -10,6 +10,8 @@
 | A1 - Environment configuration | ChatGPT - GPT-6 | Direct ChatGPT conversation | Example environment configuration and Git ignore rules | Saved the files in the repository | 10 min |
 | Submission readiness audit | OpenAI Codex - GPT-6 | Assignment brief and repository review | Compared the brief with repository files; added a README with setup, run commands, and known completion gaps | Checked the findings against the current files; no execution results or human review decisions were inferred | Not estimated |
 | B2/B3/B10 draft completion | OpenAI Codex - GPT-6 | Existing numbered prompts, SRS and repository files | Expanded to 52 acceptance scenarios, generated 96 SRS-linked test-case drafts, and generated an exact-ID traceability matrix | All 95 requirement IDs were mapped; 40 P1 IDs have scenario and test-case links; drafts remain unreviewed, and only the API suite has one recorded run | Not estimated |
+| UI test timeout stabilization | Copilot SDK in VS Code | Direct user request | Diagnosed slow live-site navigation causing two WebKit authentication tests to exceed the default test timeout | Added a 60-second timeout to only those two tests; both passed in a targeted WebKit run without changing assertions | Not estimated |
+| Live product-data test stabilization | Copilot SDK in VS Code | Direct user request | Diagnosed eco-product detail API errors for displayed IDs and an invalid-product cart response | Changed eco-filter verification to the visible eco badge and selected an in-stock product from the current API list for the cart journey; the related WebKit tests passed | Not estimated |
 
 ## AI Usage Principles
 

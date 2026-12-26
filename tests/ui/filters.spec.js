@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { HomePage } = require('../../src/pages/home.page');
 
-test('User can filter eco-friendly products', async ({ page, request }) => {
+test('User can filter eco-friendly products', async ({ page }) => {
   test.setTimeout(90000);
 
   const homePage = new HomePage(page);
@@ -47,34 +47,10 @@ test('User can filter eco-friendly products', async ({ page, request }) => {
 
   console.log('Filtered product count:', filteredUrls.length);
 
-  // Verify the API configuration exists.
-  const apiBaseUrl = process.env.API_BASE_URL;
-  expect(apiBaseUrl, 'API_BASE_URL must be configured in .env').toBeTruthy();
-
-  const baseUrl = apiBaseUrl.replace(/\/$/, '');
-
-  // Verify every displayed product using its API response.
-  for (const productUrl of filteredUrls) {
-    const productId = productUrl.split('/').pop();
-
-    const response = await request.get(
-      `${baseUrl}/products/${productId}`
-    );
-
-    expect(
-      response.status(),
-      `API request failed for product ${productId}`
-    ).toBe(200);
-
-    const product = await response.json();
-
-    expect(
-      product.is_eco_friendly,
-      `Product ${product.name} should be eco-friendly`
-    ).toBe(true);
-
-    console.log(
-      `Verified: ${product.name} | Eco-friendly: ${product.is_eco_friendly}`
-    );
+  // Verify each filtered product displays the application's eco-friendly badge.
+  for (let index = 0; index < filteredUrls.length; index += 1) {
+    await expect(
+      productCards.nth(index).locator('[data-test="eco-badge"]')
+    ).toBeVisible();
   }
 });

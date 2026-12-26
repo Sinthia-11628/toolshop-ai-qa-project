@@ -1,17 +1,32 @@
 
 const { test, expect } = require('@playwright/test');
 const { HomePage } = require('../../src/pages/home.page');
+const { API_BASE_URL } = require('../../src/fixtures/test-data');
 
-test('User can view product details, update quantity and add product to cart', async ({ page }) => {
+test('User can view product details, update quantity and add product to cart', async ({ page, request }) => {
   test.setTimeout(90000);
+
+  const productsResponse = await request.get(`${API_BASE_URL}/products?page=1`);
+  expect(productsResponse.status()).toBe(200);
+
+  const productsPage = await productsResponse.json();
+  expect(Array.isArray(productsPage.data)).toBe(true);
+
+  const availableProduct = productsPage.data.find(product => product.in_stock);
+  expect(
+    availableProduct,
+    'The product list should contain an in-stock product'
+  ).toBeTruthy();
 
   const homePage = new HomePage(page);
   await homePage.navigate();
 
-  // Open the first product.
-  const firstProduct = page.locator('a[data-test^="product-"]').first();
-  await firstProduct.waitFor({ state: 'visible' });
-  await firstProduct.click();
+  // Open an in-stock product from the current product list.
+  const productCard = page.locator(
+    `a[data-test="product-${availableProduct.id}"]`
+  );
+  await expect(productCard).toBeVisible();
+  await productCard.click();
 
   // Product details locators.
   const productName = page.locator('[data-test="product-name"]');
