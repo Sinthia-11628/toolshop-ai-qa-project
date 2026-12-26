@@ -85,3 +85,36 @@ These later responses establish the captured outcomes only. They do not by thems
 ## A7 — Live verification evidence update
 
 The A7 final package includes the organized UI, account, and Network evidence groups. NET-01 and NET-02 overview, headers, and response captures were added after the earlier A7 draft. The live-verification report records observed outcomes rather than assuming expected outcomes. This update supersedes the earlier A7 evidence-pending wording in draft checklists; it does not claim every application feature or downstream automation task is complete.
+
+
+## STRATEGY-R1 — QA Strategy review (A10)
+
+**Project Owner approval:** On **2026-12-26**, the Project Owner explicitly approved all ten recommended decisions (F01–F10) and the overall A10 QA Strategy v2 approach. The table below records the final owner-approved dispositions. Approval of a strategy does not constitute execution evidence for planned tests.
+
+| Review ID | Finding ID | Finding | Severity | Final Decision | Owner-approved reason / evidence / action |
+|---|---|---|---|---|---|
+| STRATEGY-R1 | STRATEGY-R1-F01 | Earlier Unauthorized observations for profile/password operations could be misreported as current blanket defects. | High | Changed | Preserve the earlier observations as historical context. A7 NET-09 profile update returned HTTP 200; NET-10 password change returned HTTP 422 for validation and later HTTP 200 for a successful request. These captured responses do not prove every account scenario. |
+| STRATEGY-R1 | STRATEGY-R1-F02 | Duplicate registration and login-after-logout inconsistency could be conflated. | High | Changed | NET-07 records duplicate registration returning HTTP 409. Keep the reported login/logout/login inconsistency as a separate lifecycle investigation; the duplicate-registration response does not resolve it. |
+| STRATEGY-R1 | STRATEGY-R1-F03 | Postcode lookup may populate an unexpected Bangladesh address. | Medium | Changed | Treat the 1205/1216 observation as a possible discrepancy only. No conclusive API-to-UI comparison establishes cause or root defect. Reproduce and compare sanitized response and displayed value. |
+| STRATEGY-R1 | STRATEGY-R1-F04 | Payment submission and paid-order completion are unverified. | Medium | Changed | The strategy may cover the verified checkout journey through the payment stage, but must stop before payment submission. No real payment or production order is permitted. A sandbox requires separate explicit authorization. |
+| STRATEGY-R1 | STRATEGY-R1-F05 | Admin functionality and permissions are not confirmed as part of the customer-focused assignment scope. | Medium | Accepted | Keep Admin functionality out of the current committed test scope until scope and authorized access are confirmed. Do not infer requirements from API names alone. |
+| STRATEGY-R1 | STRATEGY-R1-F06 | Cross-browser claims could exceed the available evidence. | Medium | Changed | Run the selected P1 UI suite on Chromium, Firefox and WebKit and report exact test/browser outcomes. Do not claim blanket compatibility across every feature or branded browser. |
+| STRATEGY-R1 | STRATEGY-R1-F07 | Performance expectations need measurable, clearly qualified targets. | Medium | Changed | Use the proposed 3-second project targets for homepage/search/filter and collect five measurements per selected operation. Report the individual results and median. These are project targets, not vendor SLAs or measured results until executed. |
+| STRATEGY-R1 | STRATEGY-R1-F08 | Accessibility checks should be scoped and prioritized consistently with the SRS. | Medium | Changed | Treat accessibility as P2 under the current SRS NFR-09. Keep automated axe findings and manual keyboard observations distinct; do not claim accessibility compliance from a smoke scan. |
+| STRATEGY-R1 | STRATEGY-R1-F09 | Entry/exit criteria and P1 traceability must be measurable without overstating completion. | High | Changed | Use explicit entry, exit and suspension criteria in the approved strategy. B10 remains a separate deliverable; do not claim 100% requirement-to-scenario-to-case-to-automation traceability until the complete matrix is evidenced. |
+| STRATEGY-R1 | STRATEGY-R1-F10 | Roles and safe suspension conditions need to reflect an individual project and real test risks. | Medium | Changed | The tester is also the Project Owner; AI drafts/reviews but does not verify execution or approve on the user's behalf. Suspend tests that risk real payment, another user's data, exposed secrets/personal data, or unsafe destructive API actions. |
+
+### STRATEGY-R1 decision summary
+
+- Findings reviewed and approved: **10**
+- Accepted: **1** — STRATEGY-R1-F05
+- Changed: **9** — STRATEGY-R1-F01–F04 and STRATEGY-R1-F06–F10
+- Rejected: **0**
+- Approval date: **2026-12-26**
+- Approval basis: Project Owner explicitly approved all ten recommended decisions and the overall A10 QA Strategy v2 approach.
+
+## Review Log Update History
+
+| Version | Description |
+|---|---|
+| 1.3 | Added the Project Owner-approved STRATEGY-R1 decisions and finalized A10 QA Strategy v2 on 2026-12-26. |

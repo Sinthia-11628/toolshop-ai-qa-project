@@ -1,28 +1,55 @@
-# 21-Task Submission Checklist
+# Toolshop AI-Driven QA Project — Task Checklist
 
-| Task | Required deliverable | Pack status |
-|---|---|---|
-| A1 | Rules, reviewer, .env.example, .gitignore, prompts, logs | Existing repository files; verify pushed |
-| A2 | `docs/01-srs.md` v1.0 | User says replaced; self-check counts/IDs |
-| A3 | SRS v1.1 + 10+ SRS-R1 decisions | Completed locally: SRS v1.1 and 10 decisions recorded in `docs/00-ai-review-log.md`; confirm commit/push separately |
-| A4 | `docs/02-architecture.md` | Completed locally: logical architecture, component boundaries, 81 exact OpenAPI operations, authentication flow, test seams, risks and limitations documented; commit/push separately |
-| A5 | `docs/03-data-model.md` | Revised API-informed Level 0/Level 1 DFD, conceptual ER model, schema-backed entity inventory, test ideas, and explicit evidence gaps; physical database details not inferred |
-| A6 | `docs/04-interfaces.md` | Completed: exact OpenAPI-derived operation inventory (81 operations / 57 paths), request/response schemas, security declarations, errors and candidate SRS mapping |
-| A7 | SRS v1.2 + 10+ live verification items | Completed: SRS v1.2, live-verification report, OpenAPI evidence, UI/account screenshots, and NET-01–NET-10 evidence organized in the final A7 package; no further A7 evidence requested |
-| A8 | Two ADRs | Completed and added by the user: Playwright framework ADR and test-data/auth ADR recorded as accepted decisions with safeguards and review triggers |
-| A9 | `docs/06-compliance-review.md` + DESIGN-R1 | Compliance matrix and 8 DESIGN-R1 findings prepared; proposed dispositions require project-owner confirmation before formal sign-off |
-| A10 | `docs/07-qa-strategy.md` v2 + 8+ review decisions | Draft supplied; review and decide |
-| B1 | `docs/08-test-plan.md` | Draft supplied; review |
-| B2 | `docs/09-acceptance/*.feature`, 30 scenarios | 52 scenarios tagged to all 95 FR/API/NFR IDs; still needs human review and validation |
-| B3 | `docs/10-test-cases.csv`, 80 cases | 96 SRS-linked AI drafts generated; exact inputs, technique selection and expected results require human review |
-| B4 | TC-R1 10+ decisions | Prompt supplied; review and decide |
-| B5 | Playwright framework, POM, API client, auth/fixtures | Starter only; complete against verified contracts |
-| B6 | 40 UI + 30 API tests, E2E, isolation, axe, 3 browsers | NOT DONE; must implement and execute |
-| B7 | GitHub Actions workflow, report artifact | Workflow supplied; push and verify green |
-| B8 | Three full runs and flaky analysis | One API-only run: 11 passed; three complete UI/API runs and flaky analysis still required |
-| B9 | 5+ real defects, GitHub Issues + evidence | Candidate observations listed; reproduce and create issues |
-| B10 | `docs/13-traceability.md`, 100% P1 | 95 exact SRS rows; 40/40 P1 IDs link to a tagged scenario and draft case, but automation assertions and execution are unverified |
-| B11 | `docs/14-test-summary.md` + 5-minute video | Template supplied; actual results/reflection/video required |
+**Last updated:** 2026-12-26  
+**Project:** Toolshop (Option A)
 
-## Critical truth
-A draft file is not a completed task. Do not submit `Not Run`, generic test cases, unreviewed AI findings, or candidate defects as completed evidence.
+Status labels:
+- **Completed:** deliverable has been prepared and reviewed based on the available project evidence.
+- **Owner approved:** the Project Owner explicitly approved the relevant decisions.
+- **In progress / pending:** further review, execution, evidence, or repository action remains.
+- **Not complete:** the required deliverable has not yet been produced or verified.
+
+## Part A — Requirements, design and strategy
+
+| Task | Required deliverable | Current status | Notes |
+|---|---|---|---|
+| A1 | Rules, reviewer, `.env.example`, `.gitignore`, reusable prompts, AI usage/review logs | Existing repository files; verify pushed | Confirm repository history and remote state before submission. |
+| A2 | `docs/01-srs.md` v1.0 | Completed | SRS baseline created. Requirement counts and IDs should be checked against the final SRS. |
+| A3 | SRS v1.1 and 10+ SRS-R1 decisions | Completed | Ten review findings and decisions recorded; subsequent A7 evidence addendum retained. |
+| A4 | `docs/02-architecture.md` | Completed | Architecture includes the documented API operation inventory, authentication flow, test seams and risks. |
+| A5 | `docs/03-data-model.md` | Completed | API-informed DFDs, conceptual ER model and schema-backed entity inventory prepared. |
+| A6 | `docs/04-interfaces.md` | Completed | Interface inventory prepared from the documented OpenAPI operations and paths. |
+| A7 | SRS v1.2, live verification, OpenAPI and UI/account/Network evidence | Completed | Includes feature inventory, live-verification notes, evidence folders and NET-01–NET-10. Evidence supports only the specific captured journeys/operations. |
+| A8 | `docs/05-adr/0001-framework.md`, `0002-test-data-and-auth.md` | Owner accepted | Playwright/JavaScript and hybrid synthetic test-data/auth decisions recorded with safeguards. |
+| A9 | `docs/06-compliance-review.md` and DESIGN-R1 review | Owner approved | All eight DESIGN-R1 final dispositions approved on 2026-12-26. |
+| A10 | `docs/07-qa-strategy.md` v2 and 8+ review decisions | Owner approved | Strategy v2 finalized; all 10 STRATEGY-R1 decisions F01–F10 approved on 2026-12-26. Final files are included in this A10 package. Commit locally after applying the package; push remains separate. |
+
+## Part B — Test planning, automation and reporting
+
+| Task | Required deliverable | Current status | Notes |
+|---|---|---|---|
+| B1 | `docs/08-test-plan.md` | Draft supplied; review pending | Review scope, test levels, schedule, resources, risks and completion criteria against approved A10. |
+| B2 | `docs/09-acceptance/*.feature` | Draft scenarios supplied; human validation pending | Validate scenario coverage against all SRS FR/API/NFR IDs; confirm negative and boundary cases. |
+| B3 | `docs/10-test-cases.csv` | AI-generated draft supplied; review pending | Review all generated cases for exact inputs, design technique, steps and observable expected results. |
+| B4 | TC-R1 review decisions | Prompt supplied; owner review pending | Review duplicates, missing negative/boundary coverage and vague expected results; record each decision and reason. |
+| B5 | Playwright framework, Page Objects, API client, auth and fixtures | Starter implementation only | Complete configuration, reusable setup, test data creation and safe cleanup. |
+| B6 | 40 UI + 30 API tests, E2E, isolation, axe and 3-browser P1 suite | Not complete | Required test counts and successful runs must be demonstrated; do not count inspection-only or unverified tests as passing tests. |
+| B7 | GitHub Actions workflow and report artifact | Workflow supplied; CI verification pending | Push the workflow and verify the latest GitHub Actions run and uploaded report artifact. |
+| B8 | Execution report and flaky-test analysis | Partial | One API-only run recorded as 11 passed. Three full UI/API runs and flaky-test analysis remain required. |
+| B9 | 5+ reproducible defects, GitHub Issues and evidence | Candidate observations only | Reproduce each issue, capture evidence, assign SRS ID/severity, and create issue links. Do not report unverified candidates as confirmed defects. |
+| B10 | `docs/13-traceability.md` | Partial; completion pending | Current work maps 40/40 P1 requirement IDs to tagged scenarios and draft cases. Automation assertions and execution status are not yet fully verified; complete the end-to-end mapping before claiming 100%. |
+| B11 | `docs/14-test-summary.md` and 5-minute demo video | Template supplied; pending | Add actual execution results, coverage, open defects, risks, go/no-go recommendation and 5+ evidence-based AI reflection examples; record the video link. |
+
+## Important evidence and scope reminders
+
+- A7 NET-09 and NET-10 establish only their captured successful responses; they do not prove every profile/password scenario.
+- Duplicate registration returned HTTP 409 in NET-07. The separate login-after-logout observation remains an investigation item.
+- Postcode 1205/1216 observations remain possible discrepancies until the UI value is compared with the corresponding sanitized API response.
+- Checkout may be tested through the verified payment stage, but do not submit a real payment or place a production order.
+- Admin scope/access must be confirmed before adding Admin tests.
+- Report exact browser/test results; selected Chromium/Firefox/WebKit runs do not establish universal compatibility.
+- The user's remaining evidence items for later verification: screenshots of the My Account area/options and `docs/evidence/openapi.json`, if not already available in the working repository.
+
+## Repository actions
+
+A10 files are prepared locally in this package. After replacing the files, stage and commit A10 as a separate task. Do not claim the commit or push is complete until the terminal confirms it.
