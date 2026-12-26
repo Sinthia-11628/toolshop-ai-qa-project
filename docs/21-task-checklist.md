@@ -8,9 +8,9 @@
 | A4 | `docs/02-architecture.md` | Completed locally: logical architecture, component boundaries, 81 exact OpenAPI operations, authentication flow, test seams, risks and limitations documented; commit/push separately |
 | A5 | `docs/03-data-model.md` | Revised API-informed Level 0/Level 1 DFD, conceptual ER model, schema-backed entity inventory, test ideas, and explicit evidence gaps; physical database details not inferred |
 | A6 | `docs/04-interfaces.md` | Completed: exact OpenAPI-derived operation inventory (81 operations / 57 paths), request/response schemas, security declarations, errors and candidate SRS mapping |
-| A7 | SRS v1.2 + 10+ live verification items | Partially prepared: v1.2 verification matrix records 12 items and known manual observations; sanitized DevTools Network/HAR evidence is still required before A7 can be marked complete |
-| A8 | Two ADRs | Completed: Playwright framework ADR and test-data/auth ADR recorded as accepted decisions with safeguards and review triggers |
-| A9 | `docs/06-compliance-review.md` + DESIGN-R1 | Draft supplied; map every P1 and decide |
+| A7 | SRS v1.2 + 10+ live verification items | Completed: SRS v1.2, live-verification report, OpenAPI evidence, UI/account screenshots, and NET-01–NET-10 evidence organized in the final A7 package; no further A7 evidence requested |
+| A8 | Two ADRs | Completed and added by the user: Playwright framework ADR and test-data/auth ADR recorded as accepted decisions with safeguards and review triggers |
+| A9 | `docs/06-compliance-review.md` + DESIGN-R1 | Compliance matrix and 8 DESIGN-R1 findings prepared; proposed dispositions require project-owner confirmation before formal sign-off |
 | A10 | `docs/07-qa-strategy.md` v2 + 8+ review decisions | Draft supplied; review and decide |
 | B1 | `docs/08-test-plan.md` | Draft supplied; review |
 | B2 | `docs/09-acceptance/*.feature`, 30 scenarios | 52 scenarios tagged to all 95 FR/API/NFR IDs; still needs human review and validation |

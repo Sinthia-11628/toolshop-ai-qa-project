@@ -46,31 +46,21 @@ This log records review findings and decisions based on the manual application v
 | ADR-0001 | Use Playwright with JavaScript for UI and API automation. | Accepted | The repository already uses Playwright and the assignment requires browser-based automation; the selected framework supports Chromium, Firefox, WebKit and APIRequestContext. |
 | ADR-0002 | Use a hybrid test-data strategy: dedicated synthetic account for login scenarios and unique generated users for registration tests; use only documented safe setup/cleanup. | Accepted with safeguards | Reduces shared-state interference and protects credentials. A7 must still verify runtime authentication behaviour. |
 
+## DESIGN-R1 — Design compliance review (A9)
 
-## A7 — Live verification update (2026-12-26)
+| Review ID | Finding ID | Finding | Severity | Proposed Decision | Reason / Evidence |
+|---|---|---|---|---|---|
+| DESIGN-R1 | DESIGN-R1-01 | Authentication lifecycle is not fully evidenced end-to-end. | High | Changed | Login-after-logout inconsistency and documented auth endpoints require sanitized Network captures and repeatable tests. |
+| DESIGN-R1 | DESIGN-R1-02 | Profile and password operations returned Unauthorized in manual checks. | High | Changed | Preserve as conflict/possible defect; verify auth/session and endpoint mapping. |
+| DESIGN-R1 | DESIGN-R1-03 | Bangladesh postcode lookup may populate incorrect address data. | High | Changed | Reproduce postal codes 1216 and 1205 and compare live API response with UI. |
+| DESIGN-R1 | DESIGN-R1-04 | Payment and order completion are not verified. | Medium | Accepted | Keep payment completion outside verified scope; sandbox only if approved. |
+| DESIGN-R1 | DESIGN-R1-05 | Invoice display cannot be assessed without a completed test order or fixture. | Medium | Accepted | Empty invoice table does not prove invoice generation is defective. |
+| DESIGN-R1 | DESIGN-R1-06 | API contains admin/reporting operations not explicitly covered by customer-focused SRS. | Medium | Changed | Keep scope unverified and request scope confirmation before expanding coverage. |
+| DESIGN-R1 | DESIGN-R1-07 | UI-to-API traceability is incomplete without DevTools evidence. | Medium | Changed | Add sanitized HAR/request-response evidence for P1 journeys. |
+| DESIGN-R1 | DESIGN-R1-08 | Browser test runs do not prove full cross-browser compatibility. | Low | Accepted | State only the exact test/browser matrix executed. |
 
-The later DevTools captures supplement, and where applicable supersede the earlier exploratory observations recorded in SRS-R1. The earlier entries remain as historical observations; they must not be read as the final result of the later attempts.
+**Disposition note:** DESIGN-R1 decisions are proposed for owner confirmation; they are not presented as independently approved decisions.
 
-| Area | Later captured result | Interpretation |
-|---|---|---|
-| Product listing (NET-01) | Request shown as `QUERY`; HTTP 200 | Listing response captured. Record the displayed method exactly; do not relabel it as GET. |
-| Search (NET-02) | Request shown as `QUERY`; HTTP 200 | Search response captured. Record the displayed method exactly. |
-| Product details (NET-03) | HTTP 200 | Product details response captured. |
-| Add to cart (NET-04) | HTTP 200 | Cart action response captured. |
-| Registration (NET-05) | HTTP 201 | Registration response captured. |
-| Login (NET-06) | Successful attempt HTTP 200; invalid attempt HTTP 401 | Both successful and rejected login responses captured. |
-| Duplicate registration (NET-07) | HTTP 409 | Conflict response captured for duplicate registration. |
-| Contact (NET-08) | HTTP 200 | Contact submission response captured; attachment UI observations remain separate. |
-| Profile update (NET-09) | HTTP 200 | Later captured profile update succeeded; earlier Unauthorized observation is not the final outcome for this later attempt. |
-| Password change (NET-10) | HTTP 422 on one attempt; HTTP 200 on a later attempt | Validation failure followed by a successful response; do not claim a persistent Unauthorized defect from these later captures. |
+## A7 — Live verification evidence update
 
-These captures document the observed requests and responses at the time of testing. They do not establish complete feature coverage, cross-session reliability, or successful automated authentication in Playwright.
-
-## A8 — Architecture Decision Records
-
-| ADR | Recommended decision | Rationale | Safeguard / follow-up |
-|---|---|---|---|
-| ADR-0001 | Use Playwright with JavaScript for UI and API automation. | Matches the existing repository and supports Chromium, Firefox, WebKit, APIRequestContext, traces and CI reporting. | Keep browser-specific results separate; avoid unnecessary Page Object abstraction. |
-| ADR-0002 | Use a hybrid test-data strategy: dedicated synthetic account for login/session scenarios and unique generated users for registration tests. | Reduces shared-state interference and avoids reusing one registration identity across tests. | Keep credentials in ignored `.env`/CI secrets; use only documented safe setup/cleanup; validate automated login/session handling in B5. |
-
-The ADRs are prepared as project recommendations and require project-owner review/sign-off. Their safeguards are part of the decision, not optional implementation details.
+The A7 final package includes the organized UI, account, and Network evidence groups. NET-01 and NET-02 overview, headers, and response captures were added after the earlier A7 draft. The live-verification report records observed outcomes rather than assuming expected outcomes. This update supersedes the earlier A7 evidence-pending wording in draft checklists; it does not claim every application feature or downstream automation task is complete.
