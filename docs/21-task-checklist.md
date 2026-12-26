@@ -28,7 +28,7 @@ Status labels:
 
 | Task | Required deliverable | Current status | Notes |
 |---|---|---|---|
-| B1 | `docs/08-test-plan.md` | Draft supplied; review pending | Review scope, test levels, schedule, resources, risks and completion criteria against approved A10. |
+| B1 | `docs/08-test-plan.md` | Owner approved; deliverable prepared | Updated against approved A10 QA Strategy v2 and SRS v1.2. All seven B1-R1 findings have owner-approved dispositions; plan prepared. Commit/push this B1 package separately. |
 | B2 | `docs/09-acceptance/*.feature` | Draft scenarios supplied; human validation pending | Validate scenario coverage against all SRS FR/API/NFR IDs; confirm negative and boundary cases. |
 | B3 | `docs/10-test-cases.csv` | AI-generated draft supplied; review pending | Review all generated cases for exact inputs, design technique, steps and observable expected results. |
 | B4 | TC-R1 review decisions | Prompt supplied; owner review pending | Review duplicates, missing negative/boundary coverage and vague expected results; record each decision and reason. |
@@ -39,6 +39,12 @@ Status labels:
 | B9 | 5+ reproducible defects, GitHub Issues and evidence | Candidate observations only | Reproduce each issue, capture evidence, assign SRS ID/severity, and create issue links. Do not report unverified candidates as confirmed defects. |
 | B10 | `docs/13-traceability.md` | Partial; completion pending | Current work maps 40/40 P1 requirement IDs to tagged scenarios and draft cases. Automation assertions and execution status are not yet fully verified; complete the end-to-end mapping before claiming 100%. |
 | B11 | `docs/14-test-summary.md` and 5-minute demo video | Template supplied; pending | Add actual execution results, coverage, open defects, risks, go/no-go recommendation and 5+ evidence-based AI reflection examples; record the video link. |
+
+## B1 review outcome
+
+- B1-R1 decisions approved on 2026-12-26: **7 total** — 1 Accepted (B1-R7), 6 Changed (B1-R1–B1-R6), 0 Rejected.
+- `docs/08-test-plan.md` now includes aligned scope, safe API limits, individual-project roles, measurable entry/exit criteria, phased B1–B11 dependencies and the A10 R-01–R-08 risk register.
+- B1 approval is approval of the test plan only. It does not mean B2–B11 tests or evidence are complete, executed or passed.
 
 ## Important evidence and scope reminders
 

@@ -118,3 +118,33 @@ The A7 final package includes the organized UI, account, and Network evidence gr
 | Version | Description |
 |---|---|
 | 1.3 | Added the Project Owner-approved STRATEGY-R1 decisions and finalized A10 QA Strategy v2 on 2026-12-26. |
+
+
+## B1 — Test Plan review (B1-R1)
+
+**Project Owner approval:** On **2026-12-26**, the Project Owner approved all seven proposed B1 review decisions. The dispositions below are the approved decisions. Approval of this plan does not mean planned tests have been executed.
+
+| Review ID | Finding | Severity | Final Decision | Owner-approved reason / required action |
+|---|---|---|---|---|
+| B1-R1 | The original scope could imply that all 2FA, invoice and message workflows are fully testable. | High | Changed | Limit testing to visible and specifically verified behaviour. Successful 2FA activation, invoice generation/population, and unverified message workflows remain outside the verified claim unless separately evidenced. |
+| B1-R2 | “API operations documented in OpenAPI” is too broad and could silently include Admin or unsafe operations. | High | Changed | Limit API testing to documented customer-facing operations that are within the approved SRS scope and safe/authorized to exercise. Admin/reporting and unconfirmed operations are excluded pending scope/access approval. |
+| B1-R3 | Roles in the draft describe a QA engineer/student and instructor/reviewer, which do not match the individual project governance. | Medium | Changed | The Tester is also the Project Owner and is responsible for test execution/evidence and decisions. The AI assistant provides drafting/review support only. Playwright/GitHub Actions provide automation/CI support, not approval. |
+| B1-R4 | Entry criteria are too general to determine whether a test may safely start. | High | Changed | Apply the measurable A10 entry criteria: site reachable in three consecutive checks; relevant SRS IDs and acceptance criteria identified; relevant OpenAPI contract available; synthetic account and required environment variables ready; required browser project installed and launchable; isolated safe test data; and each P1 case has preconditions, data and an observable expected result. |
+| B1-R5 | Exit criteria do not adequately define P1 execution, defect handling, browser/API/performance evidence or limitations. | High | Changed | Report actual execution status for 100% of planned P1 cases; link failed P1 cases to a defect or documented accepted risk; obtain a documented Project Owner release decision for any Critical/High defect; report selected P1 UI results separately for Chromium, Firefox and WebKit; retain sanitized API evidence; collect five measurements per selected performance operation; and distinguish verified, partially verified, unverified and out-of-scope behaviour. |
+| B1-R6 | The deadline-driven schedule does not show dependencies between B1–B11. | Low | Changed | Use the task dependency sequence in the plan. Record actual dates and progress; do not invent dates or imply later tasks are complete. |
+| B1-R7 | Risk management only points to the strategy and is not self-contained in the test plan. | Medium | Accepted | Retain the A10 risk register IDs R-01–R-08 and include concise risk/mitigation details in B1, consistent with the approved QA Strategy v2. |
+
+### B1-R1 decision summary
+
+- Findings reviewed and approved: **7**
+- Accepted: **1** — B1-R7
+- Changed: **6** — B1-R1–B1-R6
+- Rejected: **0**
+- Approval date: **2026-12-26**
+- Approval basis: Project Owner explicitly approved the seven proposed decisions.
+
+## Review Log Update History
+
+| Version | Description |
+|---|---|
+| 1.4 | Added the Project Owner-approved B1-R1 decisions and finalized `docs/08-test-plan.md` on 2026-12-26. |
