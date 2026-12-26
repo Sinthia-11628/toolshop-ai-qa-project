@@ -1,28 +1,70 @@
 # B8 — Test Execution and Flaky-Test Report
 
-Status: PARTIAL — one API-only run is recorded below. The complete UI/API suite has not been run three times.
+**Status: PARTIAL — One full UI/API multi-browser execution completed. Three full-suite runs and flaky-test analysis remain outstanding.**
 
-## Run metadata
-- Date: 2026-12-25 (date only; exact time not recorded)
-- Git commit: working tree based on `63ba989` (changes in this report are uncommitted)
-- Environment / base URL: Public Toolshop API, `https://api.practicesoftwaretesting.com`
-- Playwright version: 1.66.1 (from Playwright runtime output)
-- Browser versions: Not applicable to API-only run
+## Run 1 — API-only execution
+
+- Date: 2026-12-25
 - Command: `npm run test:api`
-- API-only run: 11 passed, 0 failed (6.4 seconds), after network access was allowed
-- Full suite run 1: Not run
-- Full suite run 2: Not run
-- Full suite run 3: Not run
+- Result: 11 passed, 0 failed
+- Duration: 6.4 seconds
+- Scope: API-only tests
+- Environment: Public Toolshop API
 
-## Results by SRS ID
-| SRS ID | Test IDs | Run 1 | Run 2 | Run 3 | Final status | Evidence |
-|---|---|---|---|---|---|---|
-| API-01..API-05 (partial endpoint checks) | `tests/api/contracts.spec.js` | API-only run: 11 tests passed | Not run | Not run | Partial API smoke passed; requirement-level mapping not yet verified | Playwright output; `test-results/` is ignored |
+## Run 2 — Full UI/API execution
 
-## Flaky tests
-| Test ID | Failure pattern | Root cause (proven only) | Fix / quarantine | Retest |
-|---|---|---|---|---|
-| — | One API-only run passed; three full-suite runs have not been performed | — | No flaky analysis possible from one API run | — |
+- Date: 2026-12-26
+- Git commit: `678cc21`
+- Command: `npm test`
+- Framework: Playwright
+- Target: `https://practicesoftwaretesting.com`
+- Browser projects: Chromium, Firefox, WebKit
+- Execution duration: 12.3 minutes
+
+### Results
+
+| Metric | Result |
+|---|---:|
+| Total tests | 116 |
+| Passed | 100 |
+| Failed | 16 |
+| Flaky | 0 |
+| Skipped | 0 |
+
+### Observed failure areas
+
+1. Registration form locator and field assertion issues.
+2. Registration accessibility assertion issues.
+3. Registration API response capture and navigation timing issues.
+4. Login flow navigation interruption.
+5. Cart product-list loading timeout in Chromium.
+6. Contact form validation assertion mismatch.
+7. Contact page navigation and timeout issues.
+8. Product name ascending-sort assertion failure.
+
+These are observed automation failures. They have not all been confirmed as application defects.
+
+## Evidence
+
+- Playwright HTML report: `playwright-report/index.html`
+- Failure screenshots, videos and traces: `test-results/`
+- Execution configuration: `playwright.config.js`
+- Test scripts: `package.json`
+
+## Remaining full-suite runs
+
+| Run | Status |
+|---|---|
+| Full-suite Run 1 | Completed — 100 passed, 16 failed |
+| Full-suite Run 2 | Not run |
+| Full-suite Run 3 | Not run |
+
+## Flaky-test analysis
+
+A flaky-test conclusion cannot yet be made. The full suite has only been executed once. Repeated runs are required to determine whether failures are consistent or intermittent.
 
 ## Summary
-Do not enter full-suite pass rates until all three complete runs have been performed and results collected. The 11/11 result above applies only to the API tests in one run.
+
+The project has completed one API-only run and one full UI/API multi-browser run. The latest full run produced 100 passed and 16 failed tests out of 116.
+
+The results demonstrate partial automation execution across Chromium, Firefox and WebKit. They do not establish complete P1 coverage, full regression stability or completion of the required three-run analysis.

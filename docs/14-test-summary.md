@@ -1,50 +1,100 @@
 # B11 — Test Summary and Demo
 
-Status: NOT READY — one API-only run is recorded; required full-suite runs, verified P1 automation coverage, defects and demo are outstanding.
+**Status: PARTIAL — One full UI/API multi-browser run completed. Required coverage verification, defect confirmation and demo video remain outstanding.**
 
 ## Executive summary
+
 - Application: Toolshop
-- Test window: 2026-12-25; one API-only execution
-- Build / commit: Working tree based on `63ba989`
-- Overall result: API-only command `npm run test:api` — 11 passed, 0 failed. Complete UI/API suite not run.
-- P1 coverage: Not verified. Current feature files tag all 75 FR IDs; automated test and execution links are incomplete.
-- Open Critical/High defects:
-- CI status:
-- Recommendation: No Go until required evidence and P1 execution are complete.
+- Test window: 2026-12-25 to 2026-12-26
+- Latest confirmed repository commit: `678cc21`
+- Framework: Playwright
+- Browsers: Chromium, Firefox and WebKit
+- API-only execution: 11 passed, 0 failed
+- Full UI/API execution: 100 passed, 16 failed
+- Full-suite execution count: 1
+- Full-suite duration: 12.3 minutes
+- HTML report: `playwright-report/index.html`
+
+The latest full-suite run executed 116 tests. A total of 100 passed and 16 failed. The failures require further investigation before they can be classified as confirmed application defects.
 
 ## Coverage and results
+
 | Metric | Result |
 |---|---|
-| Planned test cases | 96 SRS-linked CSV drafts |
-| Executed | 11 API tests in one API-only run |
-| Passed | 11 (API-only run) |
-| Failed | 0 (API-only run) |
-| Blocked | Full suite not run; UI/browser execution not established |
-| Not run | Remaining planned cases; exact count not reconciled |
-| P1 requirements covered | Not verified end-to-end; do not claim 100% |
+| Planned test cases | 107 reviewed CSV test cases |
+| Acceptance scenarios | 55 reviewed scenarios |
+| API-only run | 11 passed, 0 failed |
+| Latest full-suite execution | 116 tests |
+| Full-suite passed | 100 |
+| Full-suite failed | 16 |
+| Flaky | 0 reported in this run |
+| Skipped | 0 |
+| Full-suite runs completed | 1 |
+| Full-suite runs required | 3 |
+| P1 end-to-end requirement coverage | Not fully verified |
+
+The 116 executed tests are Playwright test executions across the configured projects. They should not be interpreted as 116 distinct SRS requirements or as proof that all 107 reviewed CSV test cases were executed.
+
+## Observed failure areas
+
+- Registration form locators and field assertions.
+- Registration accessibility assertions.
+- Registration API response capture and navigation timing.
+- Login navigation interruption.
+- Cart product-list loading timeout.
+- Contact form validation assertion mismatch.
+- Contact page navigation and timeout.
+- Product name ascending-sort assertion.
+
+These failures may involve automation implementation, locator mismatches, navigation timing or application behaviour. Further investigation is required.
 
 ## Open defects and risks
-Link each GitHub Issue and summarize impact.
+
+- 16 automated test failures require triage.
+- Login-after-logout inconsistency remains an investigation item.
+- Complete P1 automation coverage has not been verified.
+- Three full-suite runs have not been completed.
+- Five or more reproducible defects with GitHub Issue links have not been established.
+- Checkout/payment completion and other unverified workflows must not be claimed as tested.
 
 ## AI reflection — five concrete examples
-Fill only with examples you personally checked. Potential candidates from this project:
-1. AI-generated requirement that did not match the observed UI:
-2. AI-generated API path/status that did not match `openapi.json`:
-3. AI assumption about duplicate registration contradicted by observation:
-4. AI assumption about profile update success contradicted by Unauthorized response:
-5. AI assumption about checkout/payment completion not supported by the observed flow:
 
-For each: AI claim → how you checked → actual evidence → correction.
+Complete these with personally checked evidence before submission:
+
+1. AI-generated requirement that did not match the observed UI.
+2. AI-generated API path or status that did not match `openapi.json`.
+3. AI assumption about duplicate registration contradicted by observation.
+4. AI assumption about profile update success contradicted by an Unauthorized response.
+5. AI assumption about checkout/payment completion not supported by the observed flow.
+
+For each example, record:
+
+AI claim → Verification method → Actual evidence → Correction.
+
+Do not present an unverified example as a completed reflection.
 
 ## Go / No-Go decision
-Decision:
+
+**Decision: NO-GO for claiming complete QA validation.**
+
 Reason:
+- 16 tests failed in the latest full-suite run.
+- Only one full-suite execution is available.
+- P1 automation coverage remains unverified.
+- Defect confirmation and complete evidence are outstanding.
+
 Known limitations:
-Approver:
+- Test automation failures have not all been root-caused.
+- Three-run flaky analysis is incomplete.
+- Full acceptance criteria execution is not established.
+- The test summary does not represent production certification.
+
+Approver: Pending.
 
 ## 5-minute demo video
-- Repository tour:
-- One SRS ID traced to acceptance scenario, test case and automated test:
-- Show tests running:
-- Show one verified defect and evidence:
+
+- Repository tour: Pending
+- SRS ID traced to acceptance scenario, test case and automated test: Pending final verification
+- Show tests running: Available through Playwright execution and HTML report
+- Show one verified defect and evidence: Pending confirmation
 - Video URL: Not recorded
