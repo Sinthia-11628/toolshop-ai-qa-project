@@ -30,7 +30,7 @@ Status labels:
 |---|---|---|---|
 | B1 | `docs/08-test-plan.md` | Owner approved; deliverable prepared | Updated against approved A10 QA Strategy v2 and SRS v1.2. All seven B1-R1 findings have owner-approved dispositions. User confirmed commit `e234cbe` and successful push to `origin/main`. |
 | B2 | `docs/09-acceptance/*.feature` | Owner approved; scenario review completed, commit/push pending | Six feature files revised after all seven B2-R1 decisions were approved. Corrected FR-ACC mapping, quantity-one acceptance, performance/browser criteria, negative/boundary coverage, scenario preconditions and NFR separation. Current feature set contains 55 scenarios; execution remains not run. |
-| B3 | `docs/10-test-cases.csv` | AI-generated draft supplied; review pending | Review all generated cases for exact inputs, design technique, steps and observable expected results. |
+| B3 | `docs/10-test-cases.csv` | Owner approved; test-case review prepared | Revised 96 existing cases and added 11 focused cases (107 total). Corrected FR-ACC mapping, specific steps/data, password boundaries, checkout overlap, API outcome separation, B1 NFR alignment and unverified scope. All remain Not Run; execution/evidence still pending. |
 | B4 | TC-R1 review decisions | Prompt supplied; owner review pending | Review duplicates, missing negative/boundary coverage and vague expected results; record each decision and reason. |
 | B5 | Playwright framework, Page Objects, API client, auth and fixtures | Starter implementation only | Complete configuration, reusable setup, test data creation and safe cleanup. |
 | B6 | 40 UI + 30 API tests, E2E, isolation, axe and 3-browser P1 suite | Not complete | Required test counts and successful runs must be demonstrated; do not count inspection-only or unverified tests as passing tests. |
@@ -40,10 +40,16 @@ Status labels:
 | B10 | `docs/13-traceability.md` | Partial; completion pending | Current work maps 40/40 P1 requirement IDs to tagged scenarios and draft cases. Automation assertions and execution status are not yet fully verified; complete the end-to-end mapping before claiming 100%. |
 | B11 | `docs/14-test-summary.md` and 5-minute demo video | Template supplied; pending | Add actual execution results, coverage, open defects, risks, go/no-go recommendation and 5+ evidence-based AI reflection examples; record the video link. |
 
+## B3 review outcome
+
+- B3-R1 decisions approved on 2026-12-26: **7 total** — 7 Changed (B3-R1–B3-R7), 0 Accepted, 0 Rejected.
+- `docs/10-test-cases.csv` revised to 107 test cases. Existing test case IDs TC-001–TC-096 retained; TC-097–TC-107 added for missing account requirements and separate API conditions.
+- All `Actual Status` values remain **Not Run** and all `Evidence` values remain **Not captured**. B3 review is design review only, not test execution.
+
 ## B2 review outcome
 
 - B2-R1 decisions approved on 2026-12-26: **7 total** — 7 Changed (B2-R1–B2-R7), 0 Accepted, 0 Rejected.
-- The six `docs/09-acceptance/*.feature` files contain 54 reviewed scenarios after adding a distinct Profile scenario and separating quantity-one cart-count behaviour from quantity-selector quantity-two behaviour.
+- The six `docs/09-acceptance/*.feature` files contain 55 reviewed scenarios after adding distinct Profile coverage and separating quantity-one cart-count behaviour from quantity-selector quantity-two behaviour.
 - B2 approval covers scenario design and requirement mapping only. It does not mean any scenario has been executed or passed.
 
 ## B1 review outcome
@@ -64,4 +70,4 @@ Status labels:
 
 ## Repository actions
 
-B1 was committed and pushed in commit `e234cbe`, as confirmed by the user. B2 files in this package are prepared for replacement; stage and commit B2 separately after reviewing the local diff. Do not claim B2 commit/push is complete until the terminal confirms it.
+B1 was committed and pushed in commit `e234cbe`, as confirmed by the user. B2 was committed and pushed in commit `5940134`, as confirmed by the user. B3 files are prepared for replacement; stage and commit B3 separately after reviewing the local diff. Do not claim B3 commit/push is complete until the terminal confirms it.

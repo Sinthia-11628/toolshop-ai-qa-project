@@ -181,3 +181,33 @@ The A7 final package includes the organized UI, account, and Network evidence gr
 | Version | Description |
 |---|---|
 | 1.5 | Added the Project Owner-approved B2-R1 decisions and revised the six acceptance feature files on 2026-12-26. |
+
+
+## B3 — Test case review (B3-R1)
+
+**Project Owner approval:** On **2026-12-26**, the Project Owner approved all seven proposed B3 review decisions as **Change**. The updates below revise test design and requirement mapping; they do not indicate test execution or passing results.
+
+| Review ID | Finding | Severity | Final Decision | Owner-approved action applied |
+|---|---|---|---|---|
+| B3-R1 | Account test cases used obsolete FR-ACC mapping and omitted FR-ACC-15–18. | High | Changed | Reassigned TC-059–TC-067 to Profile and 2FA requirements FR-ACC-06–14; added TC-097–TC-100 for Invoices and Messages FR-ACC-15–18. |
+| B3-R2 | Generic preconditions and steps were not executable. | High | Changed | Replaced generic templates with page-, data-, action- and observation-specific instructions; API cases identify method/path/authentication and sanitized evidence. |
+| B3-R3 | Password minimum-length cases overlapped and did not use adjacent boundary values. | Medium | Changed | TC-005 checks the stated password rule with a valid value; TC-096 checks 7, 8 and 9 characters with other character-class conditions held constant. |
+| B3-R4 | Checkout cases repeated the same generic CTA/prompt assertions. | Medium | Changed | Separated cart control visibility, authenticated checkout entry, guest registration prompt and guest access gate while retaining the relevant SRS IDs. |
+| B3-R5 | API cases combined multiple status outcomes in one expected result. | High | Changed | Existing API cases focus on successful outcomes; added separate duplicate registration (409), invalid registration (422), invalid login (401) and unauthenticated protected-resource cases. Added a missing-`q` contract inspection without assuming an undocumented status. |
+| B3-R6 | NFR performance and browser tests did not follow approved B1 criteria. | Medium | Changed | Performance cases record five measurements and median against the proposed 3-second target; Chrome/Edge SRS checks are explicitly separate from Chromium/Firefox/WebKit automation results. |
+| B3-R7 | Some cases implied unverified functionality was fully testable. | High | Changed | 2FA cases are limited to visible setup controls and empty-code validation; invoice cases check navigation/table headers only; messages cases check navigation/empty state only; password recovery is limited to page/input validation. |
+
+### B3 review outcome
+
+- Findings reviewed and approved: **7**
+- Changed: **7** — B3-R1–B3-R7
+- Accepted: **0**
+- Rejected: **0**
+- Approval date: **2026-12-26**
+- Test cases after review: **107** (96 existing rows retained/revised plus 11 additional cases).
+- Execution status: all cases remain **Not Run**; evidence remains **Not captured** unless later updated by an actual test run.
+- This review does not claim 100% traceability, successful 2FA activation, invoice generation, message reply, password recovery completion, payment or paid-order completion.
+
+| Version | Description |
+|---|---|
+| 1.6 | Added Project Owner-approved B3-R1 decisions and revised `docs/10-test-cases.csv` on 2026-12-26. |
