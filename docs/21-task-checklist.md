@@ -7,7 +7,7 @@
 | A3 | SRS v1.1 + 10+ SRS-R1 decisions | Completed locally: SRS v1.1 and 10 decisions recorded in `docs/00-ai-review-log.md`; confirm commit/push separately |
 | A4 | `docs/02-architecture.md` | Completed locally: logical architecture, component boundaries, 81 exact OpenAPI operations, authentication flow, test seams, risks and limitations documented; commit/push separately |
 | A5 | `docs/03-data-model.md` | Revised API-informed Level 0/Level 1 DFD, conceptual ER model, schema-backed entity inventory, test ideas, and explicit evidence gaps; physical database details not inferred |
-| A6 | `docs/04-interfaces.md` | 15 candidate rows; replace with actual OpenAPI operations |
+| A6 | `docs/04-interfaces.md` | Completed: exact OpenAPI-derived operation inventory (81 operations / 57 paths), request/response schemas, security declarations, errors and candidate SRS mapping |
 | A7 | SRS v1.2 + 10+ live verification items | Not completed; DevTools evidence required |
 | A8 | Two ADRs | Proposed drafts supplied; approve |
 | A9 | `docs/06-compliance-review.md` + DESIGN-R1 | Draft supplied; map every P1 and decide |
