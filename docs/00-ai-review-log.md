@@ -30,7 +30,7 @@ This log records review findings and decisions based on the manual application v
 - Changed: **7**
 - Rejected: **0**
 - Human review basis: the tester confirmed that the listed application areas had been manually checked and that working behaviour and observed bugs should be reflected in the project records.
-- Limitations retained: successful profile update, successful password change, successful 2FA activation, invoice generation, payment/order completion, and fully consistent login/re-login behaviour are not claimed as successful unless separately evidenced.
+- Limitations retained: the captured NET-09 profile update and NET-10 password-change success responses are acknowledged, but they do not prove every profile/password scenario. Successful 2FA activation, invoice generation, payment/order completion, and a fully consistent login/re-login lifecycle are not claimed unless separately evidenced.
 
 ## Update History
 
@@ -38,6 +38,7 @@ This log records review findings and decisions based on the manual application v
 |---|---|
 | 1.0 | Initial review log template created during A1 |
 | 1.1 | Added ten SRS-R1 findings and decisions based on manual verification reported by the tester |
+| 1.2 | Added A7 later-evidence clarification and Project Owner-approved final dispositions for all eight DESIGN-R1 findings |
 
 ## A8 — Architecture Decision Records (ADR)
 
@@ -46,20 +47,40 @@ This log records review findings and decisions based on the manual application v
 | ADR-0001 | Use Playwright with JavaScript for UI and API automation. | Accepted | The repository already uses Playwright and the assignment requires browser-based automation; the selected framework supports Chromium, Firefox, WebKit and APIRequestContext. |
 | ADR-0002 | Use a hybrid test-data strategy: dedicated synthetic account for login scenarios and unique generated users for registration tests; use only documented safe setup/cleanup. | Accepted with safeguards | Reduces shared-state interference and protects credentials. A7 must still verify runtime authentication behaviour. |
 
+## A7 — Later evidence addendum (2026-12-26)
+
+This addendum preserves the original SRS-R1 findings as observations made at the time, while recording later A7 Network evidence that changes how two findings should be interpreted.
+
+| Earlier SRS-R1 finding | Later evidence | Updated interpretation |
+|---|---|---|
+| SRS-F05 — Profile update attempts were previously observed returning Unauthorized. | A7 NET-09 profile update returned HTTP 200. | The earlier Unauthorized observation remains part of the historical review record, but it must not be represented as proof that profile update currently always returns Unauthorized. |
+| SRS-F06 — Password-change attempts were previously observed returning Unauthorized. | A7 NET-10 password change first returned HTTP 422 for validation and later HTTP 200 for a successful request. | The later successful response supersedes a blanket claim that password change is currently Unauthorized. Validation and remaining authentication/session cases still need separate verification. |
+
+These later responses establish the captured outcomes only. They do not by themselves prove every profile/password scenario or the full authentication lifecycle.
+
 ## DESIGN-R1 — Design compliance review (A9)
 
-| Review ID | Finding ID | Finding | Severity | Proposed Decision | Reason / Evidence |
-|---|---|---|---|---|---|
-| DESIGN-R1 | DESIGN-R1-01 | Authentication lifecycle is not fully evidenced end-to-end. | High | Changed | Login-after-logout inconsistency and documented auth endpoints require sanitized Network captures and repeatable tests. |
-| DESIGN-R1 | DESIGN-R1-02 | Profile and password operations returned Unauthorized in manual checks. | High | Changed | Preserve as conflict/possible defect; verify auth/session and endpoint mapping. |
-| DESIGN-R1 | DESIGN-R1-03 | Bangladesh postcode lookup may populate incorrect address data. | High | Changed | Reproduce postal codes 1216 and 1205 and compare live API response with UI. |
-| DESIGN-R1 | DESIGN-R1-04 | Payment and order completion are not verified. | Medium | Accepted | Keep payment completion outside verified scope; sandbox only if approved. |
-| DESIGN-R1 | DESIGN-R1-05 | Invoice display cannot be assessed without a completed test order or fixture. | Medium | Accepted | Empty invoice table does not prove invoice generation is defective. |
-| DESIGN-R1 | DESIGN-R1-06 | API contains admin/reporting operations not explicitly covered by customer-focused SRS. | Medium | Changed | Keep scope unverified and request scope confirmation before expanding coverage. |
-| DESIGN-R1 | DESIGN-R1-07 | UI-to-API traceability is incomplete without DevTools evidence. | Medium | Changed | Add sanitized HAR/request-response evidence for P1 journeys. |
-| DESIGN-R1 | DESIGN-R1-08 | Browser test runs do not prove full cross-browser compatibility. | Low | Accepted | State only the exact test/browser matrix executed. |
+**Project Owner approval:** All eight final decisions below were approved by the Project Owner on **2026-12-26**. These are project-level review dispositions based on the evidence available; they are not external certification or proof that unverified runtime behaviour works.
 
-**Disposition note:** DESIGN-R1 decisions are proposed for owner confirmation; they are not presented as independently approved decisions.
+| Review ID | Finding ID | Finding | Severity | Final Decision | Owner-approved reason / evidence / action |
+|---|---|---|---|---|---|
+| DESIGN-R1 | DESIGN-R1-01 | Authentication lifecycle is not fully evidenced end-to-end. | High | Changed | Login success (HTTP 200) and invalid-login response (HTTP 401) are captured, but they do not prove the complete login/logout/login lifecycle. The reported login-after-logout inconsistency remains an evidence gap. Repeat isolated lifecycle tests with sanitized Network captures before claiming session reliability. |
+| DESIGN-R1 | DESIGN-R1-02 | Earlier manual checks reported Unauthorized for profile and password operations. | High | Changed | Later A7 evidence supersedes a blanket current Unauthorized claim: NET-09 profile update returned HTTP 200; NET-10 password change returned HTTP 422 for validation and then HTTP 200 for a successful request. Keep the earlier observation as historical context, not a confirmed current defect. Verify remaining validation, authentication and session cases. |
+| DESIGN-R1 | DESIGN-R1-03 | Bangladesh postcode lookup may populate incorrect address data. | High | Changed | UI observations for postcodes 1216 and 1205 remain a possible discrepancy. No conclusive API-response-to-UI comparison establishes the source or root cause. Reproduce and compare sanitized API response with UI before confirming a defect. |
+| DESIGN-R1 | DESIGN-R1-04 | Payment and order completion are not verified. | Medium | Accepted | Checkout stopped at the registration prompt and payment was not attempted. Keep payment/order completion outside verified scope. Use an approved sandbox only if authorized later; do not use production transactions or real payment credentials. |
+| DESIGN-R1 | DESIGN-R1-05 | Invoice display cannot be assessed without a completed test order or fixture. | Medium | Accepted | No completed paid test order or fixture is available in the evidence. An empty invoice table is not proof of failed invoice generation; retain the status as partial/unverified. |
+| DESIGN-R1 | DESIGN-R1-06 | API contains admin/reporting operations not explicitly covered by the customer-focused SRS. | Medium | Changed | Mark admin/reporting operations as outside or unclear in the currently verified customer scope. Seek scope confirmation before adding them to the test commitment; do not silently expand scope. |
+| DESIGN-R1 | DESIGN-R1-07 | UI-to-API traceability is incomplete at requirement level. | Medium | Changed | A7 NET-01–NET-10 Network evidence is available for key journeys. However, complete mapping of every P1 SRS requirement to its scenario, test case, automated test and relevant UI/API evidence has not yet been demonstrated. Continue requirement-level traceability; do not claim 100% P1 coverage until each mapping is recorded. |
+| DESIGN-R1 | DESIGN-R1-08 | Browser test runs do not prove full cross-browser compatibility. | Low | Accepted | Evidence covers specific journeys on Chromium, Firefox and WebKit, not every feature/browser combination. State the exact executed test/browser matrix and avoid blanket compatibility claims. |
+
+### DESIGN-R1 decision summary
+
+- Findings reviewed and approved: **8**
+- Accepted: **3** — DESIGN-R1-04, DESIGN-R1-05, DESIGN-R1-08
+- Changed: **5** — DESIGN-R1-01, DESIGN-R1-02, DESIGN-R1-03, DESIGN-R1-06, DESIGN-R1-07
+- Rejected: **0**
+- Approval date: **2026-12-26**
+- Approval basis: Project Owner explicitly approved the recommended final decision set.
 
 ## A7 — Live verification evidence update
 
