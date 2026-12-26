@@ -38,3 +38,39 @@ This log records review findings and decisions based on the manual application v
 |---|---|
 | 1.0 | Initial review log template created during A1 |
 | 1.1 | Added ten SRS-R1 findings and decisions based on manual verification reported by the tester |
+
+## A8 — Architecture Decision Records (ADR)
+
+| ADR | Decision | Status | Reason / Evidence |
+|---|---|---|---|
+| ADR-0001 | Use Playwright with JavaScript for UI and API automation. | Accepted | The repository already uses Playwright and the assignment requires browser-based automation; the selected framework supports Chromium, Firefox, WebKit and APIRequestContext. |
+| ADR-0002 | Use a hybrid test-data strategy: dedicated synthetic account for login scenarios and unique generated users for registration tests; use only documented safe setup/cleanup. | Accepted with safeguards | Reduces shared-state interference and protects credentials. A7 must still verify runtime authentication behaviour. |
+
+
+## A7 — Live verification update (2026-12-26)
+
+The later DevTools captures supplement, and where applicable supersede the earlier exploratory observations recorded in SRS-R1. The earlier entries remain as historical observations; they must not be read as the final result of the later attempts.
+
+| Area | Later captured result | Interpretation |
+|---|---|---|
+| Product listing (NET-01) | Request shown as `QUERY`; HTTP 200 | Listing response captured. Record the displayed method exactly; do not relabel it as GET. |
+| Search (NET-02) | Request shown as `QUERY`; HTTP 200 | Search response captured. Record the displayed method exactly. |
+| Product details (NET-03) | HTTP 200 | Product details response captured. |
+| Add to cart (NET-04) | HTTP 200 | Cart action response captured. |
+| Registration (NET-05) | HTTP 201 | Registration response captured. |
+| Login (NET-06) | Successful attempt HTTP 200; invalid attempt HTTP 401 | Both successful and rejected login responses captured. |
+| Duplicate registration (NET-07) | HTTP 409 | Conflict response captured for duplicate registration. |
+| Contact (NET-08) | HTTP 200 | Contact submission response captured; attachment UI observations remain separate. |
+| Profile update (NET-09) | HTTP 200 | Later captured profile update succeeded; earlier Unauthorized observation is not the final outcome for this later attempt. |
+| Password change (NET-10) | HTTP 422 on one attempt; HTTP 200 on a later attempt | Validation failure followed by a successful response; do not claim a persistent Unauthorized defect from these later captures. |
+
+These captures document the observed requests and responses at the time of testing. They do not establish complete feature coverage, cross-session reliability, or successful automated authentication in Playwright.
+
+## A8 — Architecture Decision Records
+
+| ADR | Recommended decision | Rationale | Safeguard / follow-up |
+|---|---|---|---|
+| ADR-0001 | Use Playwright with JavaScript for UI and API automation. | Matches the existing repository and supports Chromium, Firefox, WebKit, APIRequestContext, traces and CI reporting. | Keep browser-specific results separate; avoid unnecessary Page Object abstraction. |
+| ADR-0002 | Use a hybrid test-data strategy: dedicated synthetic account for login/session scenarios and unique generated users for registration tests. | Reduces shared-state interference and avoids reusing one registration identity across tests. | Keep credentials in ignored `.env`/CI secrets; use only documented safe setup/cleanup; validate automated login/session handling in B5. |
+
+The ADRs are prepared as project recommendations and require project-owner review/sign-off. Their safeguards are part of the decision, not optional implementation details.

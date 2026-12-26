@@ -1,24 +1,28 @@
 # ADR-0001: UI/API Automation Framework
 
-- Status: Proposed — owner approval required
-- Date: 2026-12-25
+- Status: Recommended decision — aligned with the current project implementation
+- Date: 2026-12-26
+- Decision owner: Project owner (review/sign-off)
 
 ## Context
-The project requires browser UI automation and direct API tests, reusable page objects, environment-based configuration, and CI execution.
+The project requires browser UI automation and direct API tests, reusable page objects, environment-based configuration, cross-browser execution and CI reporting. The repository already contains a Playwright JavaScript test suite and configuration.
 
-## Options
-| Option | Pros | Cons |
+## Options considered
+| Option | Advantages | Trade-offs |
 |---|---|---|
-| Playwright + JavaScript | Chromium/Firefox/WebKit, APIRequestContext, trace/video, good CI support | Requires Node/npm familiarity |
-| Selenium + JavaScript | Mature ecosystem | More setup and driver management |
-| Cypress | Friendly UI runner | Browser and API workflow differences; less suitable for this project's cross-browser requirements |
+| Playwright + JavaScript | Chromium/Firefox/WebKit support, APIRequestContext, trace/video, integrated test runner and CI support | Requires Node/npm and asynchronous JavaScript knowledge |
+| Selenium + JavaScript | Mature ecosystem and broad browser support | More driver and framework configuration |
+| Cypress | Convenient developer experience and debugging | Different browser/API workflow; less aligned with the current cross-browser setup |
 
 ## Decision
-Proposed: Playwright with JavaScript because the assignment explicitly supports it and the repository is already being prepared for Playwright.
+Use **Playwright with JavaScript**. This is consistent with the existing project implementation and the requirement to exercise Chromium, Firefox and WebKit.
 
 ## Consequences
-- Use Page Object Model for UI pages.
-- Use Playwright APIRequestContext for API checks.
-- Keep secrets in `.env` locally and GitHub Actions Secrets in CI.
-- Run P1 browser tests on Chromium, Firefox and WebKit.
-- Decision must be confirmed by the project owner.
+- Use Page Object Model where it reduces duplication; avoid unnecessary abstraction for simple tests.
+- Use Playwright APIRequestContext for documented API contract tests.
+- Keep local secrets in ignored `.env`; use repository secrets in CI.
+- Record browser-specific failures separately; a run in one browser does not establish compatibility in all browsers.
+- Preserve traces, screenshots and reports for failed tests without committing secrets or bulky transient artifacts.
+
+## Review trigger
+Revisit if the target application or assignment changes browser requirements, if maintenance cost becomes disproportionate, or if the team adopts another supported framework.
