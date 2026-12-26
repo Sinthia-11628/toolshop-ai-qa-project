@@ -8,7 +8,7 @@
 | A4 | `docs/02-architecture.md` | Completed locally: logical architecture, component boundaries, 81 exact OpenAPI operations, authentication flow, test seams, risks and limitations documented; commit/push separately |
 | A5 | `docs/03-data-model.md` | Revised API-informed Level 0/Level 1 DFD, conceptual ER model, schema-backed entity inventory, test ideas, and explicit evidence gaps; physical database details not inferred |
 | A6 | `docs/04-interfaces.md` | Completed: exact OpenAPI-derived operation inventory (81 operations / 57 paths), request/response schemas, security declarations, errors and candidate SRS mapping |
-| A7 | SRS v1.2 + 10+ live verification items | Not completed; DevTools evidence required |
+| A7 | SRS v1.2 + 10+ live verification items | **Completed locally:** SRS v1.2 updated; 12 live-verification observations documented; sanitized UI, account and Network evidence organized; NET-01–NET-10 evidence present. Confirm local commit/push separately |
 | A8 | Two ADRs | Proposed drafts supplied; approve |
 | A9 | `docs/06-compliance-review.md` + DESIGN-R1 | Draft supplied; map every P1 and decide |
 | A10 | `docs/07-qa-strategy.md` v2 + 8+ review decisions | Draft supplied; review and decide |

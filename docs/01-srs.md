@@ -1,4 +1,4 @@
-# Toolshop — Software Requirements Specification v1.1
+# Toolshop — Software Requirements Specification v1.2
 
 ## Change History
 
@@ -6,6 +6,7 @@
 |---|---|---|---|
 | 1.0 | 2026-12-23 | Initial SRS structure | Assignment A2 |
 | 1.1 | 2026-12-26 | Reviewed ten SRS findings against manually verified application behaviour; clarified observed limitations and defect observations | A3 SRS-R1 review log |
+| 1.2 | 2026-12-26 | Added live-verification status and explicit evidence boundaries; no unobserved behaviour promoted to verified requirement | A7 live verification review |
 
 ## 1. Introduction
 
@@ -102,7 +103,7 @@ The complete permissions and available functions for administrators require furt
 | ID | Assumption | Verification Status |
 |---|---|---|
 | ASM-01 | Registered users can access additional account-related features after authentication. | Partially verified — My Account is accessible after registration; login behaviour has shown intermittent failures. |
-| ASM-02 | The My Account area provides access to profile, invoice, favourites and message-related features. | Partially verified — All four sections are accessible. Favourites and Messages have been tested; Profile update attempts returned "Unauthorized"; the Invoices page displayed an empty table. |
+| ASM-02 | The My Account area provides access to profile, invoice, favourites and message-related features. | Partially verified — All four sections are accessible. Favourites and Messages have been tested; a later profile update returned HTTP 200; the Invoices page displayed an empty table. |
 | ASM-03 | Administrative functionality may be available through a separate user role or interface. | [verify] |
 | ASM-04 | The application may support payment and order completion after the checkout billing stage. | [verify] |
 | ASM-05 | Browser compatibility beyond the tested Chrome environment has not yet been established. | [verify] |
@@ -250,17 +251,14 @@ The Profile page displays the following information fields:
 | FR-ACC-09 | The Profile page shall provide a password change form. | P2 | The page displays Current Password, New Password and Confirm New Password fields and a Change Password control. | Screen: Profile |
 | FR-ACC-10 | The Profile page shall provide a Two-Factor Authentication setup section. | P2 | The Profile page displays a Two-Factor Authentication setup section. | Screen: Profile |
 
-**Observed Verification Results:**
+**Observed Verification Results (updated 26 December 2026):**
 
-- Attempts to update different profile information fields resulted in an "Unauthorized" message.
-- No profile information was successfully updated.
-- Attempts to change the password resulted in an "Unauthorized" message.
-- The same "Unauthorized" response was observed even when the password fields were left empty.
-- Successful profile updates and password changes remain unverified.
+- A profile update request using `PUT /users/{userId}` returned HTTP 200 OK. The response body indicated success and the UI displayed a profile-updated confirmation.
+- A password change request using `POST /users/change-password` returned HTTP 422 when the chosen new password was reported as appearing in a data leak.
+- A later password change request returned HTTP 200 and the UI displayed a successful password update message.
+- Earlier exploration had recorded Unauthorized responses, but those responses were not reproduced in the latest supplied captures.
 
-**Potential Defect:**
-
-The Profile page displays update and password change controls, but the tested operations return an "Unauthorized" response. The cause requires further investigation.
+**Verification limitation:** The latest evidence establishes a successful profile update and password change for the tested account/session. It does not establish that all profile fields or all authentication/session conditions work consistently.
 
 #### Two-Factor Authentication (2FA)
 
@@ -302,7 +300,7 @@ The Messages page and its empty-state message have been verified. Message viewin
 The following My Account features have been inspected:
 
 - Favourites: Add, display, empty state and remove behaviours tested.
-- Profiles: Profile information displayed; profile update and password change attempts returned "Unauthorized".
+- Profiles: Profile information displayed; a later profile update returned HTTP 200; password change returned HTTP 422 for a password reported as appearing in a data leak and HTTP 200 on a later attempt.
 - Two-Factor Authentication: QR code, manual setup key and empty TOTP validation tested. Successful activation remains unverified.
 - Invoices: Invoice table and column headings displayed, but no invoice records were available.
 - Messages: Empty-state message verified. Message viewing and reply functionality remain unverified.
@@ -381,7 +379,7 @@ The following non-functional requirements define proposed, measurable quality ta
 
 ### My Account
 
-- [verify] Profile update and password change operations return "Unauthorized". The cause and expected behaviour require investigation.
+- [verify] Earlier Unauthorized observations for profile update/password change were not reproduced in the latest captures; repeat testing across fresh sessions is needed to establish consistency.
 - [verify] Successful Two-Factor Authentication activation has not been tested.
 - [verify] Invoice generation and invoice details have not been verified.
 - [verify] Message viewing and reply functionality have not been verified.
@@ -405,10 +403,42 @@ This SRS v1.1 incorporates the ten decisions recorded in `docs/00-ai-review-log.
 Key reviewed observations:
 - Registration date input, email validation and product details were manually checked.
 - Guest checkout displays a registration/signup prompt.
-- Profile update and password-change attempts returned an `Unauthorized` response; these operations are not described as successful.
+- Later live captures showed profile update HTTP 200 and password change HTTP 200 after an initial HTTP 422 validation response; the earlier Unauthorized observation was not reproduced.
 - The 2FA QR/manual setup interface and empty TOTP rejection were verified. Successful activation is not claimed.
 - The Invoices page and table headings were visible, but no invoice records were present; invoice generation is not claimed.
 - Duplicate registration API behaviour (HTTP 409) is kept separate from inconsistent UI login/re-login observations.
 - Browser support claims are limited to the specific automation journeys executed in Chromium, Firefox and WebKit; this is not a blanket cross-browser certification.
 
 See `docs/00-ai-review-log.md` for the individual finding, decision and rationale.
+
+
+## 8. A7 Live Verification Status (v1.2)
+
+The A7 live-verification evidence has been updated using the supplied DevTools Network screenshots and existing UI evidence. Twelve verification observations are documented in `docs/evidence/live-verification.md`.
+
+### Confirmed live Network observations
+
+| Evidence ID | Operation | Observed result |
+|---|---|---|
+| NET-01 | `QUERY /products` | HTTP 200 OK; product-list response data captured |
+| NET-02 | `QUERY /products/search` with `hammer` | HTTP 200 OK; response contains matching products and the UI displays six results |
+| NET-03 | `GET /products/{productId}` | HTTP 200 OK |
+| NET-04 | `POST /carts/{cartId}` | HTTP 200 OK |
+| NET-05 | `POST /users/register` | HTTP 201 Created |
+| NET-06 | `POST /users/login` | HTTP 200 for successful login; HTTP 401 for invalid credentials |
+| NET-07 | `POST /users/register` with an existing email | HTTP 409 Conflict |
+| NET-08 | `POST /messages` | HTTP 200 OK |
+| NET-09 | `PUT /users/{userId}` | HTTP 200 OK; response indicates success |
+| NET-10 | `POST /users/change-password` | HTTP 422 for a password reported as appearing in a data leak; a later attempt returned HTTP 200 and a success message |
+
+**Method evidence note:** Chrome DevTools displays `QUERY` as the Request Method for NET-01 and NET-02. This is the value recorded in the screenshots and is preserved here rather than being inferred as `GET`.
+
+### Updated account observations
+
+- Profile update succeeded with HTTP 200 in the newly supplied capture; the earlier Unauthorized observation was not reproduced.
+- Password change returned HTTP 422 for a password reported as appearing in a data leak, then HTTP 200 on a later attempt. The earlier Unauthorized observation was not reproduced.
+- Two-Factor Authentication setup UI was visible; successful TOTP activation is not established.
+- The Invoices page displayed an empty table; invoice generation is not established.
+- The Messages page displayed an empty state; message reading/reply behaviour is not established.
+
+**A7 closure status:** A7 documentation and evidence deliverables are complete. All ten requested Network evidence groups (NET-01 through NET-10) are represented in the organized evidence folder. This closure does not claim that every application feature is fully tested or that later automation tasks are complete. See `docs/evidence/live-verification.md` for the full matrix and security notes.
