@@ -22,14 +22,14 @@ Status labels:
 | A7 | SRS v1.2, live verification, OpenAPI and UI/account/Network evidence | Completed | Includes feature inventory, live-verification notes, evidence folders and NET-01–NET-10. Evidence supports only the specific captured journeys/operations. |
 | A8 | `docs/05-adr/0001-framework.md`, `0002-test-data-and-auth.md` | Owner accepted | Playwright/JavaScript and hybrid synthetic test-data/auth decisions recorded with safeguards. |
 | A9 | `docs/06-compliance-review.md` and DESIGN-R1 review | Owner approved | All eight DESIGN-R1 final dispositions approved on 2026-12-26. |
-| A10 | `docs/07-qa-strategy.md` v2 and 8+ review decisions | Owner approved | Strategy v2 finalized; all 10 STRATEGY-R1 decisions F01–F10 approved on 2026-12-26. Final files are included in this A10 package. Commit locally after applying the package; push remains separate. |
+| A10 | `docs/07-qa-strategy.md` v2 and 8+ review decisions | Owner approved | Strategy v2 finalized; all 10 STRATEGY-R1 decisions F01–F10 approved on 2026-12-26. A10 was committed and pushed; the latest user-confirmed push is included in the repository history. |
 
 ## Part B — Test planning, automation and reporting
 
 | Task | Required deliverable | Current status | Notes |
 |---|---|---|---|
-| B1 | `docs/08-test-plan.md` | Owner approved; deliverable prepared | Updated against approved A10 QA Strategy v2 and SRS v1.2. All seven B1-R1 findings have owner-approved dispositions; plan prepared. Commit/push this B1 package separately. |
-| B2 | `docs/09-acceptance/*.feature` | Draft scenarios supplied; human validation pending | Validate scenario coverage against all SRS FR/API/NFR IDs; confirm negative and boundary cases. |
+| B1 | `docs/08-test-plan.md` | Owner approved; deliverable prepared | Updated against approved A10 QA Strategy v2 and SRS v1.2. All seven B1-R1 findings have owner-approved dispositions. User confirmed commit `e234cbe` and successful push to `origin/main`. |
+| B2 | `docs/09-acceptance/*.feature` | Owner approved; scenario review completed, commit/push pending | Six feature files revised after all seven B2-R1 decisions were approved. Corrected FR-ACC mapping, quantity-one acceptance, performance/browser criteria, negative/boundary coverage, scenario preconditions and NFR separation. Current feature set contains 55 scenarios; execution remains not run. |
 | B3 | `docs/10-test-cases.csv` | AI-generated draft supplied; review pending | Review all generated cases for exact inputs, design technique, steps and observable expected results. |
 | B4 | TC-R1 review decisions | Prompt supplied; owner review pending | Review duplicates, missing negative/boundary coverage and vague expected results; record each decision and reason. |
 | B5 | Playwright framework, Page Objects, API client, auth and fixtures | Starter implementation only | Complete configuration, reusable setup, test data creation and safe cleanup. |
@@ -39,6 +39,12 @@ Status labels:
 | B9 | 5+ reproducible defects, GitHub Issues and evidence | Candidate observations only | Reproduce each issue, capture evidence, assign SRS ID/severity, and create issue links. Do not report unverified candidates as confirmed defects. |
 | B10 | `docs/13-traceability.md` | Partial; completion pending | Current work maps 40/40 P1 requirement IDs to tagged scenarios and draft cases. Automation assertions and execution status are not yet fully verified; complete the end-to-end mapping before claiming 100%. |
 | B11 | `docs/14-test-summary.md` and 5-minute demo video | Template supplied; pending | Add actual execution results, coverage, open defects, risks, go/no-go recommendation and 5+ evidence-based AI reflection examples; record the video link. |
+
+## B2 review outcome
+
+- B2-R1 decisions approved on 2026-12-26: **7 total** — 7 Changed (B2-R1–B2-R7), 0 Accepted, 0 Rejected.
+- The six `docs/09-acceptance/*.feature` files contain 54 reviewed scenarios after adding a distinct Profile scenario and separating quantity-one cart-count behaviour from quantity-selector quantity-two behaviour.
+- B2 approval covers scenario design and requirement mapping only. It does not mean any scenario has been executed or passed.
 
 ## B1 review outcome
 
@@ -58,4 +64,4 @@ Status labels:
 
 ## Repository actions
 
-A10 files are prepared locally in this package. After replacing the files, stage and commit A10 as a separate task. Do not claim the commit or push is complete until the terminal confirms it.
+B1 was committed and pushed in commit `e234cbe`, as confirmed by the user. B2 files in this package are prepared for replacement; stage and commit B2 separately after reviewing the local diff. Do not claim B2 commit/push is complete until the terminal confirms it.

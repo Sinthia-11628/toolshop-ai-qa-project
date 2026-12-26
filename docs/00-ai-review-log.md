@@ -148,3 +148,36 @@ The A7 final package includes the organized UI, account, and Network evidence gr
 | Version | Description |
 |---|---|
 | 1.4 | Added the Project Owner-approved B1-R1 decisions and finalized `docs/08-test-plan.md` on 2026-12-26. |
+
+
+## B2 — Acceptance scenario review (B2-R1)
+
+**Project Owner approval:** On **2026-12-26**, the Project Owner approved all seven proposed B2 review decisions. The dispositions below are the approved decisions. This review validates scenario design and requirement mapping; it does not mean the scenarios have been executed or passed.
+
+| Review ID | Finding | Severity | Final Decision | Owner-approved reason / required action |
+|---|---|---|---|---|
+| B2-R1 | Account scenarios mapped Profile, 2FA, Invoices and Messages to incorrect FR-ACC IDs and omitted explicit Profile coverage. | High | Changed | Align tags with SRS v1.2: FR-ACC-06–10 cover Profile and 2FA section entry; FR-ACC-11–14 cover 2FA setup controls/empty-code validation; FR-ACC-15–16 cover Invoices; FR-ACC-17–18 cover Messages. Add a distinct Profile information/control scenario. |
+| B2-R2 | The quantity scenario used quantity two for the cart-count assertion, while FR-PROD-08 explicitly specifies quantity one. | Medium | Changed | Add a quantity-one Add to Cart scenario that checks the cart-count increase; retain a separate quantity-selector scenario for choosing quantity two. |
+| B2-R3 | Performance scenarios required every run to be within three seconds, inconsistent with approved B1 measurement/reporting. | Medium | Changed | Record five individual measurements and median per selected operation; compare the median with the proposed three-second project target. Do not call it a vendor SLA or report unexecuted results. |
+| B2-R4 | Browser compatibility scenario conflated SRS Chrome/Edge support with the B1 Chromium/Firefox/WebKit automation matrix. | High | Changed | Keep Chrome and Edge SRS checks distinct from selected P1 automation results on Chromium, Firefox and WebKit. Do not infer branded-browser compatibility from a different engine/project. |
+| B2-R5 | Negative and boundary coverage needed clearer alignment with documented API contracts and verified SRS behaviour. | Medium | Changed | Clarify existing negative scenarios; add a missing-required-`q` API contract inspection that captures actual response and compares it with OpenAPI without inventing an unspecified status; explicitly cover quantity-one boundary behaviour. Add no unsupported expected status or application behaviour. |
+| B2-R6 | Several scenarios had vague preconditions, data and observable outcomes. | Medium | Changed | Clarify signed-in/signed-out state, synthetic account/data, isolated cart, relevant page, request and observable result. Keep detailed test-case steps and data in B3. |
+| B2-R7 | NFR-06, NFR-08 and NFR-10 overlapped in validation/error-handling intent. | Low | Changed | Separate input rejection (NFR-06), field-specific understandable validation feedback (NFR-08), and observable failure handling (NFR-10) so the checks are not counted as duplicate coverage. |
+
+### B2-R1 decision summary
+
+- Findings reviewed and approved: **7**
+- Accepted: **0**
+- Changed: **7** — B2-R1–B2-R7
+- Rejected: **0**
+- Approval date: **2026-12-26**
+- Approval basis: Project Owner explicitly approved all seven proposed decisions.
+- Updated feature files: `auth.feature`, `catalog.feature`, `cart-checkout.feature`, `account-contact.feature`, `api.feature`, and `nfr.feature`.
+- Scenario count after approved additions/splits: **55** (the original 52 scenarios plus two distinct Profile scenarios and one separate quantity-one/quantity-selector split).
+- Execution status: **Not run as part of B2 review.** No pass/fail result is claimed.
+
+## Review Log Update History
+
+| Version | Description |
+|---|---|
+| 1.5 | Added the Project Owner-approved B2-R1 decisions and revised the six acceptance feature files on 2026-12-26. |
