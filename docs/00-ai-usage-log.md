@@ -12,6 +12,7 @@
 | B2/B3/B10 draft completion | OpenAI Codex - GPT-6 | Existing numbered prompts, SRS and repository files | Expanded to 52 acceptance scenarios, generated 96 SRS-linked test-case drafts, and generated an exact-ID traceability matrix | All 95 requirement IDs were mapped; 40 P1 IDs have scenario and test-case links; drafts remain unreviewed, and only the API suite has one recorded run | Not estimated |
 | UI test timeout stabilization | Copilot SDK in VS Code | Direct user request | Diagnosed slow live-site navigation causing two WebKit authentication tests to exceed the default test timeout | Added a 60-second timeout to only those two tests; both passed in a targeted WebKit run without changing assertions | Not estimated |
 | Live product-data test stabilization | Copilot SDK in VS Code | Direct user request | Diagnosed eco-product detail API errors for displayed IDs and an invalid-product cart response | Changed eco-filter verification to the visible eco badge and selected an in-stock product from the current API list for the cart journey; the related WebKit tests passed | Not estimated |
+| B4 - Test-case review | Copilot SDK in VS Code (model not recorded) | Direct review conversation (TC-R1) | Reviewed 19 owner-approved findings; corrected misaligned contact/API cases, ambiguous expectations and technique labels; added an API-03 unknown-product case | Project Owner accepted all 19 recommendations. Kept all Actual Status and Evidence values unchanged; no test execution was claimed | Not estimated |
 
 ## AI Usage Principles
 

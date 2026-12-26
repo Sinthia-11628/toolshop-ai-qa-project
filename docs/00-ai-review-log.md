@@ -211,3 +211,42 @@ The A7 final package includes the organized UI, account, and Network evidence gr
 | Version | Description |
 |---|---|
 | 1.6 | Added Project Owner-approved B3-R1 decisions and revised `docs/10-test-cases.csv` on 2026-12-26. |
+
+## B4 — Test-case review (TC-R1)
+
+**Project Owner approval:** All 19 findings below were accepted by the Project Owner. Accepted means the finding and recommended correction were approved; it does not mean the test cases have been executed.
+
+| Review ID | Finding | Severity | Final Decision | Owner-approved action applied |
+|---|---|---|---|---|
+| TC-R1-01 | TC-068 mapped FR-CON-01 to invoice navigation instead of the Contact form fields. | High | Accepted | Rewrote the steps and pass criterion to verify the five required Contact controls. |
+| TC-R1-02 | TC-069 mapped FR-CON-02 to invoice table columns instead of required-field validation. | High | Accepted | Rewrote the case to check each required Contact field independently with the others valid. |
+| TC-R1-03 | TC-070 mapped FR-CON-03 to Messages navigation instead of email validation. | High | Accepted | Rewrote the case for invalid and syntactically valid synthetic email inputs. |
+| TC-R1-04 | TC-071 mapped FR-CON-04 to the Messages empty state instead of subject selection. | Medium | Accepted | Rewrote the case to inspect available subject options and selected-option retention. |
+| TC-R1-05 | TC-072 did not exercise the FR-CON-05 message-field validation. | High | Accepted | Rewrote the case to compare empty and non-empty message values without submitting a valid contact form. |
+| TC-R1-06 | TC-073 mapped FR-CON-06 attachment rules to empty mandatory-field submission. | Medium | Accepted | Rewrote the case to check the prepared empty and non-empty `.txt` files. |
+| TC-R1-07 | TC-074 mapped FR-CON-07 PDF rejection to malformed-email validation. | Medium | Accepted | Rewrote the case to attach a harmless PDF and verify rejection. |
+| TC-R1-08 | TC-075 mapped FR-CON-08 successful submission to subject-option inspection. | High | Accepted | Rewrote the case to submit synthetic valid data once and capture the documented observed response and UI outcome. |
+| TC-R1-09 | TC-076–TC-079 were API cases whose steps and expected results described Contact form procedures. | High | Accepted | Rewrote them as documented products, product search, product detail and category API requests. |
+| TC-R1-10 | TC-020 required exactly six search results despite live catalog variability. | Medium | Accepted | Removed the fixed count and retained matching-result verification. |
+| TC-R1-11 | TC-027 omitted numeric price-range boundaries and a selected-range result criterion. | Medium | Accepted | Added the live control's min/max/step and boundary/adjacent-value checks, with range-based expected results. |
+| TC-R1-12 | TC-036 and TC-038 were labelled Boundary Value Analysis without boundary checks. | Low | Accepted | Relabelled both as State Transition cases to match their quantity-change actions. |
+| TC-R1-13 | TC-048 and TC-050 repeated the same guest signup-prompt assertion. | Low | Accepted | Distinguished the visible guest prompt from the separate restricted-billing assertion. |
+| TC-R1-14 | TC-086 recorded performance measurements but had no explicit pass/fail criterion. | Medium | Accepted | Set the approved proposed 3-second project target as a five-run median pass/fail threshold; it is not a vendor SLA. |
+| TC-R1-15 | TC-089 used a vague responsive-usability expectation without objective checks. | Medium | Accepted | Added explicit viewport checks for horizontal overflow and visibility/operability of key controls at 375px, 768px and 1366px. |
+| TC-R1-16 | Technique labels on TC-006, TC-011, TC-016, TC-019, TC-034, TC-040, TC-094 and TC-095 did not match their actual steps. | Low | Accepted | Corrected the labels to Equivalence Partitioning, State Transition, Checklist, State Transition, Checklist, Checklist, Keyboard Accessibility Checklist and Error Handling Checklist respectively. |
+| TC-R1-17 | TC-080 was titled GET `/brands` but its steps and expected result tested GET `/products`. | High | Accepted | Corrected the request, response expectation and technique to the documented brands API contract. |
+| TC-R1-18 | TC-087 recorded five search/filter timings but did not make the approved project target a pass/fail criterion. | Medium | Accepted | Made each operation's five-run median pass when at most 3 seconds, retaining individual timings and project-target qualification. |
+| TC-R1-19 | TC-088 recorded Chrome/Edge outcomes but did not define a pass/fail result for critical failures. | Medium | Accepted | Defined pass as completing the specified journeys without critical UI or functional failure in both browsers, reporting results separately. |
+
+### TC-R1 decision summary
+
+- Findings reviewed and owner-approved: **19**
+- Accepted: **19** — TC-R1-01–TC-R1-19
+- Changed: **0**
+- Rejected: **0**
+- The assignment rubric's target of at least eight reasoned rejected findings remains unmet. No finding was rejected or reclassified to satisfy a quota; obtain genuine owner rejection decisions only if the owner disagrees with future review findings.
+- All test cases remain design drafts. This review does not claim that any additional case was executed or passed.
+
+| Version | Description |
+|---|---|
+| 1.7 | Added the Project Owner-approved TC-R1 decisions and revised test cases for B4. |

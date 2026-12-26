@@ -31,9 +31,9 @@ Status labels:
 | B1 | `docs/08-test-plan.md` | Owner approved; deliverable prepared | Updated against approved A10 QA Strategy v2 and SRS v1.2. All seven B1-R1 findings have owner-approved dispositions. User confirmed commit `e234cbe` and successful push to `origin/main`. |
 | B2 | `docs/09-acceptance/*.feature` | Owner approved; scenario review completed; committed and pushed | Six feature files contain 55 reviewed scenarios. Commit `5940134` successfully pushed to `origin/main`. Execution remains separate from scenario approval. |
 | B3 | `docs/10-test-cases.csv` | Owner approved; revised cases committed and pushed | 107 reviewed test cases. All Actual Status values remain Not Run and Evidence values remain Not captured. Commit `678cc21` successfully pushed to `origin/main`. |
-| B4 | TC-R1 review decisions | Prompt supplied; owner review pending | Review duplicates, missing negative/boundary coverage and vague expected results; record each decision and reason. |
+| B4 | TC-R1 review decisions | Owner approved; deliverable prepared | All 19 TC-R1 findings were accepted and recorded. Revised `docs/10-test-cases.csv`, added TC-108 for the API-03 unknown-ID response and updated traceability. All Actual Status/Evidence values remain Not Run/Not captured; this is design review, not test execution. |
 | B5 | Playwright framework, Page Objects, API client, auth and fixtures | Starter implementation only | Complete configuration, reusable setup, test data creation and safe cleanup. |
-| B6 | 40 UI + 30 API tests, E2E, isolation, axe and 3-browser P1 suite | Not complete | Required test counts and successful runs must be demonstrated; do not count inspection-only or unverified tests as passing tests. |
+| B6 | 40 UI + 30 API tests, E2E, isolation, axe and 3-browser P1 suite | Not complete | Commit `d7b88ee` stabilized live catalog/cart selection; the targeted WebKit cart, filter and product-details tests passed 3/3. The required test counts and full B6 criteria remain unproven; this local commit has not been pushed. |
 | B7 | GitHub Actions workflow and report artifact | Workflow supplied; CI verification pending | Push the workflow and verify the latest GitHub Actions run and uploaded report artifact. |
 | B8 | Execution report and flaky-test analysis | Partial | One API-only run: 11 passed. One full UI/API multi-browser run: 116 total, 100 passed, 16 failed, 0 flaky, 0 skipped, 12.3 minutes. Two additional full-suite runs and flaky-test analysis remain outstanding. |
 | B9 | 5+ reproducible defects, GitHub Issues and evidence | Candidate observations only | Reproduce each issue, capture evidence, assign SRS ID/severity, and create issue links. Do not report unverified candidates as confirmed defects. |
@@ -45,6 +45,13 @@ Status labels:
 - B3-R1 decisions approved on 2026-12-26: **7 total** — 7 Changed (B3-R1–B3-R7), 0 Accepted, 0 Rejected.
 - `docs/10-test-cases.csv` revised to 107 test cases. Existing test case IDs TC-001–TC-096 retained; TC-097–TC-107 added for missing account requirements and separate API conditions.
 - All `Actual Status` values remain **Not Run** and all `Evidence` values remain **Not captured**. B3 review is design review only, not test execution.
+
+## B4 review outcome
+
+- TC-R1 decisions approved by the Project Owner: **19 total** — 19 Accepted, 0 Changed, 0 Rejected.
+- `docs/10-test-cases.csv` now contains TC-001–TC-108. TC-108 adds API-03 unknown-product response coverage; the traceability row links both existing and unknown product cases.
+- All `Actual Status` values remain **Not Run** and all `Evidence` values remain **Not captured**. B4 review is design review only, not test execution.
+- The assignment's target of at least eight reasoned rejected findings remains unmet. No rejections were invented.
 
 ## B2 review outcome
 
@@ -70,4 +77,4 @@ Status labels:
 
 ## Repository actions
 
-B1 was committed and pushed in commit `e234cbe`. B2 was committed and pushed in commit `5940134`. B3 was committed and pushed in commit `678cc21`. The user confirmed successful pushes to `origin/main`. Latest full-suite execution results are recorded in the B8 and B11 reports. 
+B1 was committed and pushed in commit `e234cbe`. B2 was committed and pushed in commit `5940134`. B3 was committed and pushed in commit `678cc21`. The user confirmed successful pushes to `origin/main`. B6 test stabilization is in local commit `d7b88ee`, not pushed. B4 review corrections are recorded in the dedicated B4 task commit; push status is not asserted. Latest full-suite execution results are recorded in the B8 and B11 reports.

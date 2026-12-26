@@ -81,7 +81,7 @@ Status: Draft. Each row below uses an exact SRS ID. A scenario tag or CSV row is
 | FR-CON-08 | P1 | account-contact.feature: Valid contact form submission completes | TC-075 | Contact spec (candidate) | Not run |
 | API-01 | — | api.feature: Product catalog can be retrieved | TC-076 | tests/api/contracts.spec.js (candidate) | Not run |
 | API-02 | — | api.feature: Product search returns paginated matching products | TC-077 | tests/api/contracts.spec.js (candidate) | Not run |
-| API-03 | — | api.feature: Product details distinguish existing and unknown IDs | TC-078 | tests/api/contracts.spec.js (candidate) | Not run |
+| API-03 | — | api.feature: Product details distinguish existing and unknown IDs | TC-078, TC-108 | tests/api/contracts.spec.js (candidate) | Not run |
 | API-04 | — | api.feature: Product categories can be retrieved | TC-079 | tests/api/contracts.spec.js (candidate) | Not run |
 | API-05 | — | api.feature: Product brands can be retrieved | TC-080 | tests/api/contracts.spec.js (candidate) | Not run |
 | API-06 | — | api.feature: Registration distinguishes valid, duplicate and invalid requests | TC-081 | No mapped automated test | Not run |
