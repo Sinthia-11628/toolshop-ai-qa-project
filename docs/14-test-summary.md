@@ -1,6 +1,6 @@
 # B11 — Test Summary and Demo
 
-**Status: PARTIAL — One full UI/API multi-browser run completed. Required coverage verification, defect confirmation and demo video remain outstanding.**
+**Status: PARTIAL — The current 150-test suite ran locally and in GitHub Actions. Required coverage verification, defect confirmation, controlled flaky analysis and demo video remain outstanding.**
 
 ## B6 automation update (2026-12-28)
 
@@ -16,17 +16,18 @@ The B6 test deliverable is complete. These targeted results do not replace the r
 ## Executive summary
 
 - Application: Toolshop
-- Test window: 2026-12-25 to 2026-12-26
-- Latest confirmed repository commit: `678cc21`
+- Test window: 2026-12-25 to 2026-12-28
+- Latest tested source commit: `e004cfb`
 - Framework: Playwright
 - Browsers: Chromium, Firefox and WebKit
 - API-only execution: 11 passed, 0 failed
-- Full UI/API execution: 100 passed, 16 failed
-- Full-suite execution count: 1
-- Full-suite duration: 12.3 minutes
+- Latest local `npm test`: 136 passed, 14 failed, 0 skipped (150 total)
+- GitHub Actions run #7: 135 passed, 12 failed, 3 skipped (150 total)
+- Full-suite executions for the current 150-test inventory: 2
+- Latest local full-suite duration: 21.2 minutes
 - HTML report: `playwright-report/index.html`
 
-The latest full-suite run executed 116 tests. A total of 100 passed and 16 failed. The failures require further investigation before they can be classified as confirmed application defects.
+The latest local full-suite run executed 150 tests. A total of 136 passed and 14 failed. The failures require further investigation before they can be classified as confirmed application defects.
 
 ## Coverage and results
 
@@ -35,36 +36,30 @@ The latest full-suite run executed 116 tests. A total of 100 passed and 16 faile
 | Planned test cases | 107 reviewed CSV test cases |
 | Acceptance scenarios | 55 reviewed scenarios |
 | API-only run | 11 passed, 0 failed |
-| Latest full-suite execution | 116 tests |
-| Full-suite passed | 100 |
-| Full-suite failed | 16 |
-| Flaky | 0 reported in this run |
-| Skipped | 0 |
-| Full-suite runs completed | 1 |
+| Latest local full-suite execution | 150 tests |
+| Latest local full-suite passed | 136 |
+| Latest local full-suite failed | 14 |
+| Latest local full-suite skipped | 0 |
+| GitHub Actions run #7 | 135 passed, 12 failed, 3 skipped |
+| Full-suite runs at current inventory | 2 |
 | Full-suite runs required | 3 |
 | P1 end-to-end requirement coverage | Not fully verified |
 
-The 116 executed tests are Playwright test executions across the configured projects. They should not be interpreted as 116 distinct SRS requirements or as proof that all 107 reviewed CSV test cases were executed.
+The 150 executed tests are Playwright test executions across the configured projects. They should not be interpreted as 150 distinct SRS requirements or as proof that all 107 reviewed CSV test cases were executed.
 
 ## Observed failure areas
 
-- Registration form locators and field assertions.
-- Registration accessibility assertions.
-- Registration API response capture and navigation timing.
-- Login navigation interruption.
-- Cart product-list loading timeout.
-- Contact form validation assertion mismatch.
-- Contact page navigation and timeout.
-- Product name ascending-sort assertion.
+- Nine accessibility smoke-check failures (homepage, login and contact checks in Chromium, Firefox and WebKit).
+- Five additional Firefox failures involving catalog pagination, guest checkout, eco-friendly filtering, and two password-recovery checks.
 
-These failures may involve automation implementation, locator mismatches, navigation timing or application behaviour. Further investigation is required.
+The GitHub Actions run also failed the three accessibility checks in each browser and the registration/login journey in each browser. Its three skipped tests and the local Firefox-only failures show that the results differ between environments. Further investigation is required; these observations are not confirmed defects.
 
 ## Open defects and risks
 
-- 16 automated test failures require triage.
+- 14 failures in the latest local run and 12 failures in CI require triage.
 - Login-after-logout inconsistency remains an investigation item.
 - Complete P1 automation coverage has not been verified.
-- Three full-suite runs have not been completed.
+- One additional current-inventory full-suite run is required; controlled flaky analysis remains outstanding.
 - Five or more reproducible defects with GitHub Issue links have not been established.
 - Checkout/payment completion and other unverified workflows must not be claimed as tested.
 
@@ -89,8 +84,8 @@ Do not present an unverified example as a completed reflection.
 **Decision: NO-GO for claiming complete QA validation.**
 
 Reason:
-- 16 tests failed in the latest full-suite run.
-- Only one full-suite execution is available.
+- 14 tests failed in the latest local full-suite run.
+- Two full-suite executions of the current inventory are available, with different outcomes.
 - P1 automation coverage remains unverified.
 - Defect confirmation and complete evidence are outstanding.
 

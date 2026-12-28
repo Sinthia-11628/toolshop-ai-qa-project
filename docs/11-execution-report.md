@@ -1,6 +1,6 @@
 # B8 — Test Execution and Flaky-Test Report
 
-**Status: PARTIAL — One full UI/API multi-browser execution completed. Three full-suite runs and flaky-test analysis remain outstanding.**
+**Status: PARTIAL — Two full-suite executions ran the current 150-test inventory (local and GitHub Actions). One more run and controlled flaky-test analysis remain outstanding.**
 
 ## B6 — Automation suite completion (2026-12-28)
 
@@ -33,9 +33,21 @@ The authenticated-session check was initially skipped in the B6 Chromium run aft
 
 ## B7 — GitHub Actions and report artifact
 
-The workflow at `.github/workflows/tests.yml` is active on `main`. Remote run [#6](https://github.com/Sinthia-11628/toolshop-ai-qa-project/actions/runs/52243367487), for commit `0f9d80a`, completed on 2026-12-28 with a failed test step: **96 passed, 19 failed, 1 flaky**. Dependency installation and browser installation succeeded. The `playwright-report` artifact uploaded successfully (410,691,153 bytes; artifact ID `18028294021`).
+The workflow at `.github/workflows/tests.yml` is active on `main`. Run [#7](https://github.com/Sinthia-11628/toolshop-ai-qa-project/actions/runs/52350783609), for commit `e004cfb`, completed on 2026-12-28. Dependency installation, browser installation, and report upload succeeded. The test step completed with **135 passed, 12 failed, and 3 skipped**. The failures were the three accessibility assertions in each browser (nine total) and the registration/login journey in each browser (three total); the login page email input did not become visible in that journey. Authentication setup and unrelated tests ran.
 
-The workflow now has `contents: read` permissions and uploads only the Playwright HTML report with a 14-day retention period instead of uploading the report and raw test-results together. This local workflow change still needs to be pushed and verified by a new Actions run; the current local B6 changes are not present in remote run #6.
+The updated workflow uses `contents: read` permissions and uploads the Playwright HTML report with a 14-day retention period. The `playwright-report` artifact uploaded successfully (113,544,462 bytes; artifact ID `18074236178`). This verifies that the workflow and artifact handling are operational; the failed assertions remain visible and are not represented as a passing suite.
+
+## Latest full-suite run — local `npm test` (2026-12-28)
+
+- Command: `npm test`
+- Browser projects: Chromium, Firefox, WebKit
+- Workers: 2
+- Total: 150 tests
+- Result: **136 passed, 14 failed, 0 skipped**
+- Duration: 21.2 minutes
+- Authentication setup succeeded.
+
+Nine failures were the homepage, login, and contact axe checks in each browser. The other five were Firefox checks for catalog pagination, guest checkout, eco-friendly filtering, and two password-recovery scenarios. These failures are test observations and require triage; assertions were not weakened.
 
 ## Run 1 — API-only execution
 
@@ -90,16 +102,17 @@ These are observed automation failures. They have not all been confirmed as appl
 
 | Run | Status |
 |---|---|
-| Full-suite Run 1 | Completed — 100 passed, 16 failed |
-| Full-suite Run 2 | Not run |
-| Full-suite Run 3 | Not run |
+| Earlier full-suite run (116 tests) | Completed — 100 passed, 16 failed |
+| Current 150-test inventory — GitHub Actions run #7 | Completed — 135 passed, 12 failed, 3 skipped |
+| Current 150-test inventory — local `npm test` | Completed — 136 passed, 14 failed, 0 skipped |
+| Additional controlled full-suite run | Not run |
 
 ## Flaky-test analysis
 
-A flaky-test conclusion cannot yet be made. The full suite has only been executed once. Repeated runs are required to determine whether failures are consistent or intermittent.
+A flaky-test conclusion cannot yet be made. The current inventory has run locally and in CI, but those runs used different environments and produced different failures. A controlled repeat and failure-by-failure comparison are still required.
 
 ## Summary
 
-The project has completed one API-only run and one full UI/API multi-browser run. The latest full run produced 100 passed and 16 failed tests out of 116.
+The project has completed the API-only run and multiple full UI/API multi-browser executions. The latest local `npm test` produced 136 passed and 14 failed tests out of 150; the current CI run produced 135 passed, 12 failed, and 3 skipped. Flaky-test analysis and defect triage remain incomplete.
 
 The results demonstrate partial automation execution across Chromium, Firefox and WebKit. They do not establish complete P1 coverage, full regression stability or completion of the required three-run analysis.

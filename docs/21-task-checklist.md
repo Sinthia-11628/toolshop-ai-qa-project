@@ -1,6 +1,6 @@
 # Toolshop AI-Driven QA Project — Task Checklist
 
-**Last updated:** 2026-12-26  
+**Last updated:** 2026-12-28
 **Project:** Toolshop (Option A)
 
 Status labels:
@@ -34,11 +34,11 @@ Status labels:
 | B4 | TC-R1 review decisions | Owner approved; deliverable prepared | All 19 TC-R1 findings were accepted and recorded. Revised `docs/10-test-cases.csv`, added TC-108 for the API-03 unknown-ID response and updated traceability. All Actual Status/Evidence values remain Not Run/Not captured; this is design review, not test execution. |
 | B5 | Playwright framework, Page Objects, API client, auth and fixtures | Complete; targeted runtime verification passed | The latest `npx playwright test tests/ui/authenticated-session.spec.js --project=chromium --workers=1` run passed 1/1; login succeeded and temporary storage state was created. An earlier B6 run had HTTP 401 and skipped this optional test; no credentials were printed. |
 | B6 | 40 UI + 30 API tests, E2E, isolation, axe and 3-browser P1 suite | Complete; execution findings recorded | 40 UI test definitions and 30 API test definitions verified. API: 30/30 passed. Chromium UI: 36 passed, 3 axe checks failed on observed live-site accessibility violations, 1 optional authenticated-session test was skipped after HTTP 401; a later targeted auth rerun passed 1/1. Selected P1 UI suite: 42/42 passed (14 tests each in Chromium, Firefox and WebKit, sequential run). Guest checkout stops at the sign-in/guest prompt; isolated cart create/update/remove/cleanup and separate-cart isolation passed. Axe findings remain application observations, not fixes made to the external Toolshop app. |
-| B7 | GitHub Actions workflow and report artifact | Workflow active; CI run and artifact verified; rerun pending | Remote run #6 on `0f9d80a` completed with 96 passed, 19 failed, 1 flaky and uploaded the report artifact (about 411 MB). The workflow now requests read-only repository permissions, uploads only the HTML report, and retains it for 14 days. Push the updated workflow and B6 sources, then verify the new run and artifact. |
-| B8 | Execution report and flaky-test analysis | Partial | One API-only run: 11 passed. One full UI/API multi-browser run: 116 total, 100 passed, 16 failed, 0 flaky, 0 skipped, 12.3 minutes. Two additional full-suite runs and flaky-test analysis remain outstanding. |
+| B7 | GitHub Actions workflow and report artifact | Completed; workflow and artifact verified | Remote run #7 on `e004cfb` completed: 135 passed, 12 failed, 3 skipped. The workflow uses read-only repository permissions and uploaded only the HTML report (113,544,462 bytes; artifact ID `18074236178`) with 14-day retention. Test failures remain visible in the report and do not indicate a workflow or artifact-upload failure. |
+| B8 | Execution report and flaky-test analysis | Partial | The earlier 116-test run had 100 passed and 16 failed. The current 150-test inventory ran locally (136 passed, 14 failed, 0 skipped; 21.2 minutes) and in Actions run #7 (135 passed, 12 failed, 3 skipped). One additional current-inventory run and controlled flaky analysis remain outstanding. |
 | B9 | 5+ reproducible defects, GitHub Issues and evidence | Candidate observations only | Reproduce each issue, capture evidence, assign SRS ID/severity, and create issue links. Do not report unverified candidates as confirmed defects. |
 | B10 | `docs/13-traceability.md` | Partial; completion pending | Current work maps 40/40 P1 requirement IDs to tagged scenarios and draft cases. Automation assertions and execution status are not yet fully verified; complete the end-to-end mapping before claiming 100%. |
-| B11 | `docs/14-test-summary.md` and 5-minute demo video | Partial; execution results added | Latest full-suite results recorded: 100 passed, 16 failed. Coverage verification, confirmed defects, evidence-based AI reflection and demo video remain outstanding. |
+| B11 | `docs/14-test-summary.md` and 5-minute demo video | Partial; execution results added | Latest local `npm test`: 136 passed, 14 failed, 0 skipped out of 150; Actions run #7: 135 passed, 12 failed, 3 skipped. Coverage verification, confirmed defects, evidence-based AI reflection and demo video remain outstanding. |
 
 ## B3 review outcome
 
