@@ -5,7 +5,9 @@ const { RegisterPage } = require('../../src/pages/register.page');
 
 test.describe('Authentication UI Tests', () => {
 
-  test('Login page displays all required controls', async ({ page }) => {
+  test('@P1 @FR-AUTH-07 Login page displays all required controls', async ({ page }) => {
+    test.setTimeout(60000);
+
     const loginPage = new LoginPage(page);
 
     await loginPage.navigate();
@@ -23,7 +25,7 @@ test.describe('Authentication UI Tests', () => {
     ).toBeVisible();
   });
 
-  test('Registration page displays required form fields', async ({ page }) => {
+  test('@P1 @FR-AUTH-01 Registration page displays required form fields', async ({ page }) => {
     const registerPage = new RegisterPage(page);
 
     await registerPage.navigate();
@@ -58,7 +60,7 @@ test.describe('Authentication UI Tests', () => {
     await expect(bangladeshOption).toHaveText('Bangladesh');
   });
 
-  test('Registration page displays password requirements', async ({ page }) => {
+  test('@P1 @FR-AUTH-05 Registration page displays password requirements', async ({ page }) => {
     const registerPage = new RegisterPage(page);
 
     await registerPage.navigate();
@@ -76,7 +78,7 @@ test.describe('Authentication UI Tests', () => {
     await expect(registerPage.passwordHelp).toBeVisible();
   });
 
-  test('Login form shows validation for empty submission', async ({ page }) => {
+  test('@P1 @FR-AUTH-08 Login form shows validation for empty submission', async ({ page }) => {
     const loginPage = new LoginPage(page);
 
     await loginPage.navigate();
@@ -93,7 +95,7 @@ test.describe('Authentication UI Tests', () => {
     await expect(page).toHaveURL(/\/auth\/login$/);
   });
 
-  test('Login form rejects invalid email format', async ({ page }) => {
+  test('@P1 @FR-AUTH-09 Login form rejects invalid email format', async ({ page }) => {
     const loginPage = new LoginPage(page);
 
     await loginPage.navigate();

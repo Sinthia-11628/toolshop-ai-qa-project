@@ -1,10 +1,9 @@
 
 class ApiClient {
-  constructor(request, baseURL = process.env.API_BASE_URL) {
-    if (!baseURL) {
-      throw new Error('API_BASE_URL is not configured in .env');
-    }
-
+  constructor(
+    request,
+    baseURL = process.env.API_BASE_URL || 'https://api.practicesoftwaretesting.com'
+  ) {
     this.request = request;
     this.baseURL = baseURL.endsWith('/')
       ? baseURL
@@ -20,10 +19,12 @@ class ApiClient {
   }
 
   async post(path, data, options = {}) {
-    return this.request.post(this.buildUrl(path), {
-      ...options,
-      data
-    });
+    const requestOptions = { ...options };
+    if (data !== undefined) {
+      requestOptions.data = data;
+    }
+
+    return this.request.post(this.buildUrl(path), requestOptions);
   }
 
   async put(path, data, options = {}) {

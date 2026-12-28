@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { HomePage } = require('../../src/pages/home.page');
 const { API_BASE_URL } = require('../../src/fixtures/test-data');
 
-test('User can view product details, update quantity and add product to cart', async ({ page, request }) => {
+test('@P1 @FR-PROD-02 @FR-PROD-06 @FR-PROD-07 @FR-PROD-08 User can view product details, update quantity and add product to cart', async ({ page, request }) => {
   test.setTimeout(90000);
 
   const productsResponse = await request.get(`${API_BASE_URL}/products?page=1`);
@@ -25,7 +25,7 @@ test('User can view product details, update quantity and add product to cart', a
   const productCard = page.locator(
     `a[data-test="product-${availableProduct.id}"]`
   );
-  await expect(productCard).toBeVisible();
+  await expect(productCard).toBeVisible({ timeout: 20000 });
   await productCard.click();
 
   // Product details locators.

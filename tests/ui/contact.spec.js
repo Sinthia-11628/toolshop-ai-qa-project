@@ -3,8 +3,9 @@ const { test, expect } = require('@playwright/test');
 const { ContactPage } = require('../../src/pages/contact.page');
 
 test.describe('Contact Form UI Tests', () => {
+  test.describe.configure({ timeout: 90000 });
 
-  test('Contact form displays all required fields and subject options', async ({ page }) => {
+  test('@P1 @FR-CON-01 Contact form displays all required fields and subject options', async ({ page }) => {
     const contact = new ContactPage(page);
 
     await contact.navigate();
@@ -31,7 +32,7 @@ test.describe('Contact Form UI Tests', () => {
   });
 
   
-  test('Empty contact form submission displays required validation messages', async ({ page }) => {
+  test('@P1 @FR-CON-02 Empty contact form submission displays required validation messages', async ({ page }) => {
     const contact = new ContactPage(page);
 
     await contact.navigate();

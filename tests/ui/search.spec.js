@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { HomePage } = require('../../src/pages/home.page');
 const { SearchPage } = require('../../src/pages/search.page');
 
-test('User can search for a product', async ({ page }) => {
+test('@P1 @FR-CAT-06 User can search for a product', async ({ page }) => {
   test.setTimeout(90000);
 
   const homePage = new HomePage(page);

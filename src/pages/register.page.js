@@ -10,6 +10,8 @@ class RegisterPage {
     this.firstName = page.locator('[data-test="first-name"]');
     this.lastName = page.locator('[data-test="last-name"]');
     this.dob = page.locator('[data-test="dob"]');
+    // Backward-compatible alias used by existing specs.
+    this.dateOfBirth = this.dob;
 
     // Address information
     this.country = page.locator('[data-test="country"]');

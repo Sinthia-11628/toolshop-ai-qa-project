@@ -2,6 +2,17 @@
 
 **Status: PARTIAL — One full UI/API multi-browser run completed. Required coverage verification, defect confirmation and demo video remain outstanding.**
 
+## B6 automation update (2026-12-28)
+
+- Implemented 40 UI tests and 30 API tests.
+- API suite: 30 passed, 0 failed.
+- Chromium UI suite: 36 passed, 3 failed, 1 skipped. All three failures are axe checks that exposed critical/serious live-site accessibility findings; the authenticated-session smoke test was skipped after configured credentials received HTTP 401. A subsequent isolated auth run passed 1/1.
+- Selected P1 suite: 42 passed, 0 failed across Chromium, Firefox and WebKit (14 selected test cases per browser).
+- The guest checkout flow was verified through the sign-in/guest prompt only. No payment or production order was submitted.
+- Isolated cart setup, API cart operations, teardown, and distinct-cart isolation passed.
+
+The B6 test deliverable is complete. These targeted results do not replace the required three full UI/API runs, complete defect triage, or broad traceability verification. Axe findings remain recorded test observations and are not represented as fixed application defects.
+
 ## Executive summary
 
 - Application: Toolshop

@@ -7,16 +7,8 @@ const productCards = (page) =>
   page.locator('a[data-test^="product-"]');
 
 async function getProductValues(page, selector, transform = value => value) {
-  const cards = productCards(page);
-  const count = await cards.count();
-  const values = [];
-
-  for (let i = 0; i < count; i++) {
-    const text = await cards.nth(i).locator(selector).innerText();
-    values.push(transform(text.trim()));
-  }
-
-  return values;
+  const values = await productCards(page).locator(selector).allTextContents();
+  return values.map(value => transform(value.trim()));
 }
 
 async function verifySorting(page, sortValue, selector, compare, transform) {

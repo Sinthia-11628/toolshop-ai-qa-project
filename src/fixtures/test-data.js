@@ -1,6 +1,8 @@
 
 const { randomUUID } = require('crypto');
 
+const API_BASE_URL = process.env.API_BASE_URL || 'https://api.practicesoftwaretesting.com';
+
 const createUserData = () => {
   const uniqueId = randomUUID().replace(/-/g, '').slice(0, 12);
 
@@ -59,6 +61,7 @@ const registrationData = {
 };
 
 module.exports = {
+  API_BASE_URL,
   createUserData,
   testAccount,
   syntheticRegistrationData,

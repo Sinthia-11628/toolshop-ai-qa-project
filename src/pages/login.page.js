@@ -1,4 +1,3 @@
-
 class LoginPage {
   constructor(page) {
     this.page = page;
@@ -8,10 +7,15 @@ class LoginPage {
   }
 
   async navigate() {
-    await this.page.goto('/auth/login', {
-      waitUntil: 'commit',
-      timeout: 60000
-    });
+    const currentPath = new URL(this.page.url()).pathname;
+
+    // Avoid unnecessary navigation if already on the login page.
+    if (currentPath !== '/auth/login') {
+      await this.page.goto('/auth/login', {
+        waitUntil: 'domcontentloaded',
+        timeout: 60000
+      });
+    }
 
     await this.emailInput.waitFor({
       state: 'visible',
