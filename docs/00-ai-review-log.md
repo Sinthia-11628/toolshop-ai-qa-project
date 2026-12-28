@@ -250,3 +250,18 @@ The A7 final package includes the organized UI, account, and Network evidence gr
 | Version | Description |
 |---|---|
 | 1.7 | Added the Project Owner-approved TC-R1 decisions and revised test cases for B4. |
+
+
+## B5 — Framework implementation review
+
+**Project Owner decisions:** The Project Owner approved the following approach on 2026-12-27: use the existing dedicated synthetic account; keep email/password only in local `.env`; fail setup when supplied credentials are rejected; retain API-based cart cleanup; and preserve existing passing tests unless a B5 change requires otherwise.
+
+| Finding | Review observation | Severity | Applied action | Verification status |
+|---|---|---|---|---|
+| B5-R1 | Global setup previously warned and returned after HTTP 401, which could allow the suite to continue without the requested authenticated state. | High | Changed: HTTP 401 now fails global setup when credentials are configured. | Source reviewed; configured login and auth-state creation succeeded in the targeted authenticated-session run. The rejection branch was not exercised by this run. |
+| B5-R2 | The authenticated-page fixture existed but no test consumed it, so storage-state reuse was not exercised by a test. | High | Added an authenticated-session smoke test that opens `/account` through `authenticatedPage`. | `npx playwright test tests/ui/authenticated-session.spec.js --project=chromium` — 1 passed; temporary storage state was created and the fixture opened the account page. |
+| B5-R3 | Missing credentials and partially configured credentials were not distinguished. | Medium | Both blank variables allow unrelated tests to run and skip the auth smoke test; only one configured variable causes a clear setup failure. | Source reviewed; partial-configuration behavior was not exercised by the two targeted verification runs. |
+| B5-R4 | The example environment file used non-empty instructional placeholder strings, which could be mistaken for usable credentials. | Low | Changed both credential values in `.env.example` to blank and documented the setup rule. | File reviewed. |
+| B5-R5 | Auth state is sensitive and must not persist between runs or enter version control. | High | Retained removal before setup and teardown, and confirmed `.gitignore` excludes `playwright/.auth/` and `.env`. | Source/config reviewed; `.env` is not tracked, and `.env` plus `playwright/.auth` are ignored by Git. |
+
+**Verification record:** `npx playwright test tests/ui/authenticated-session.spec.js --project=chromium` — 1 passed; `npx playwright test tests/api/fixtures.spec.js --project=api` — 1 passed. Authentication setup, temporary storage-state creation, account-page access, and isolated cart API cleanup were confirmed. These were targeted tests only; the full suite was not rerun for this verification.

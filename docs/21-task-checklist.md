@@ -32,7 +32,7 @@ Status labels:
 | B2 | `docs/09-acceptance/*.feature` | Owner approved; scenario review completed; committed and pushed | Six feature files contain 55 reviewed scenarios. Commit `5940134` successfully pushed to `origin/main`. Execution remains separate from scenario approval. |
 | B3 | `docs/10-test-cases.csv` | Owner approved; revised cases committed and pushed | 107 reviewed test cases. All Actual Status values remain Not Run and Evidence values remain Not captured. Commit `678cc21` successfully pushed to `origin/main`. |
 | B4 | TC-R1 review decisions | Owner approved; deliverable prepared | All 19 TC-R1 findings were accepted and recorded. Revised `docs/10-test-cases.csv`, added TC-108 for the API-03 unknown-ID response and updated traceability. All Actual Status/Evidence values remain Not Run/Not captured; this is design review, not test execution. |
-| B5 | Playwright framework, Page Objects, API client, auth and fixtures | Starter implementation only | Complete configuration, reusable setup, test data creation and safe cleanup. |
+| B5 | Playwright framework, Page Objects, API client, auth and fixtures | Complete; targeted runtime verification passed | `npx playwright test tests/ui/authenticated-session.spec.js --project=chromium` passed (1 test); authentication setup succeeded, temporary storage state was created, and the authenticated-session fixture opened the account page. `npx playwright test tests/api/fixtures.spec.js --project=api` passed (1 test); the isolated cart was created and cleaned up through the API. These were targeted runs only; the full suite was not rerun for this verification. |
 | B6 | 40 UI + 30 API tests, E2E, isolation, axe and 3-browser P1 suite | Not complete | Commit `d7b88ee` stabilized live catalog/cart selection; the targeted WebKit cart, filter and product-details tests passed 3/3. The required test counts and full B6 criteria remain unproven; this local commit has not been pushed. |
 | B7 | GitHub Actions workflow and report artifact | Workflow supplied; CI verification pending | Push the workflow and verify the latest GitHub Actions run and uploaded report artifact. |
 | B8 | Execution report and flaky-test analysis | Partial | One API-only run: 11 passed. One full UI/API multi-browser run: 116 total, 100 passed, 16 failed, 0 flaky, 0 skipped, 12.3 minutes. Two additional full-suite runs and flaky-test analysis remain outstanding. |
@@ -52,6 +52,16 @@ Status labels:
 - `docs/10-test-cases.csv` now contains TC-001–TC-108. TC-108 adds API-03 unknown-product response coverage; the traceability row links both existing and unknown product cases.
 - All `Actual Status` values remain **Not Run** and all `Evidence` values remain **Not captured**. B4 review is design review only, not test execution.
 - The assignment's target of at least eight reasoned rejected findings remains unmet. No rejections were invented.
+
+## B5 framework status
+
+- Implemented: API client, environment-backed base URLs, Page Objects, one-time browser login setup, stale/temporary auth-state handling, reusable authenticated-page fixture, and isolated cart create/add/delete fixture.
+- Added `tests/ui/authenticated-session.spec.js` to exercise the authenticated-page fixture. It is skipped only when both account variables are blank.
+- Global setup now fails clearly when only one credential is supplied, when login returns HTTP 401, or when login returns an unexpected status. Credentials are never printed.
+- `npx playwright test tests/ui/authenticated-session.spec.js --project=chromium` — **1 passed**; authentication setup succeeded, temporary storage state was created, and the authenticated-session fixture opened the account page.
+- `npx playwright test tests/api/fixtures.spec.js --project=api` — **1 passed**; the isolated cart fixture created a cart and cleaned it up through the API.
+- These were the two targeted B5 verification runs; the full suite was not rerun as part of this verification.
+- A previously generated synthetic account returned HTTP 403 to the documented customer self-delete operation. This historical cleanup observation does not block the confirmed B5 fixture verification; do not attempt privileged deletion.
 
 ## B2 review outcome
 
@@ -77,4 +87,4 @@ Status labels:
 
 ## Repository actions
 
-B1 was committed and pushed in commit `e234cbe`. B2 was committed and pushed in commit `5940134`. B3 was committed and pushed in commit `678cc21`. The user confirmed successful pushes to `origin/main`. B6 test stabilization is in local commit `d7b88ee`, not pushed. B4 review corrections are recorded in the dedicated B4 task commit; push status is not asserted. Latest full-suite execution results are recorded in the B8 and B11 reports.
+B1 was committed and pushed in commit `e234cbe`. B2 was committed and pushed in commit `5940134`. B3 was committed and pushed in commit `678cc21`. The user confirmed successful pushes to `origin/main`. B6 test stabilization is in local commit `d7b88ee`, not pushed. B4 review corrections are recorded in the dedicated B4 task commit; push status is not asserted. B5 framework and documentation changes await a dedicated commit; targeted verification passed, while the full suite was not rerun for B5. Latest full-suite execution results are recorded in the B8 and B11 reports.
