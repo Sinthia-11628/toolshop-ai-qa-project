@@ -7,6 +7,7 @@ module.exports = defineConfig({
   globalSetup: './tests/global-setup.js',
   globalTeardown: './tests/global-teardown.js',
   fullyParallel: true,
+  workers: 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
@@ -15,7 +16,7 @@ module.exports = defineConfig({
     baseURL: process.env.BASE_URL || 'https://practicesoftwaretesting.com',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure'
+    video: 'off'
   },
 
   projects: [

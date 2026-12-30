@@ -1,5 +1,11 @@
 const path = require('path');
 
-const AUTH_STATE_PATH = path.resolve(__dirname, '../../playwright/.auth/user.json');
+const AUTH_DIR = path.resolve(__dirname, '../../playwright/.auth');
+const AUTH_STATE_PATH = path.join(AUTH_DIR, 'user.json');
+const AUTH_CREDENTIALS_PATH = path.join(AUTH_DIR, 'credentials.json');
 
-module.exports = { AUTH_STATE_PATH };
+module.exports = {
+  AUTH_DIR,
+  AUTH_STATE_PATH,
+  AUTH_CREDENTIALS_PATH
+};

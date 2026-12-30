@@ -4,10 +4,11 @@ const { LoginPage } = require('../../src/pages/login.page');
 const { RegisterPage } = require('../../src/pages/register.page');
 
 test.describe('Authentication UI Tests', () => {
+  test.beforeEach(() => {
+    test.setTimeout(60000);
+  });
 
   test('@P1 @FR-AUTH-07 Login page displays all required controls', async ({ page }) => {
-    test.setTimeout(60000);
-
     const loginPage = new LoginPage(page);
 
     await loginPage.navigate();

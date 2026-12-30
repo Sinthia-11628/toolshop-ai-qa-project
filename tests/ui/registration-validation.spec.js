@@ -5,6 +5,8 @@ const { RegisterPage } = require('../../src/pages/register.page');
 test.describe('Registration Validation Tests', () => {
 
   test('Registration form remains visible after empty submission', async ({ page }) => {
+    test.setTimeout(60000);
+
     const registerPage = new RegisterPage(page);
 
     await registerPage.navigate();

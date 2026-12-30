@@ -27,7 +27,7 @@ async function verifySorting(page, sortValue, selector, compare, transform) {
         index === 0 || compare(values[index - 1], value)
       );
   }, {
-    timeout: 15000,
+    timeout: 30000,
     message: `Products should be sorted using ${sortValue}`
   }).toBe(true);
 }

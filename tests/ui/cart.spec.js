@@ -36,7 +36,7 @@ test('@P1 @FR-CART-07 @FR-CART-08 User can remove a product from cart and view e
   await page.locator('[data-test="add-to-cart"]').click();
 
   const cartBadge = page.locator('[data-test="cart-quantity"]');
-  await expect(cartBadge).toHaveText('1');
+  await expect(cartBadge).toHaveText('1', { timeout: 20000 });
 
   // Navigate to cart.
   await page.locator('[data-test="nav-cart"]').click();

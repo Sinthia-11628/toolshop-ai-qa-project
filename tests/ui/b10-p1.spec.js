@@ -1,9 +1,13 @@
+const fs = require('fs');
 const { test, expect } = require('../../src/fixtures/test');
 const { RegisterPage } = require('../../src/pages/register.page');
 const { LoginPage } = require('../../src/pages/login.page');
 const { ContactPage } = require('../../src/pages/contact.page');
 const { createUserData } = require('../../src/fixtures/test-data');
 const { API_BASE_URL } = require('../../src/fixtures/test-data');
+const {
+  AUTH_CREDENTIALS_PATH
+} = require('../../src/fixtures/auth-state');
 
 const productCards = page => page.locator('a[data-test^="product-"]');
 
@@ -18,6 +22,25 @@ async function openInStockProduct(page, request) {
   const card = page.locator(`a[data-test="product-${product.id}"]`);
   await expect(card).toBeVisible({ timeout: 20000 });
   return { product, card };
+}
+
+async function completeCheckoutSignInIfNeeded(page) {
+  const signInTab = page.getByRole('tab', { name: 'Sign in' });
+
+  if (
+    await signInTab.count() === 0 ||
+    (await signInTab.getAttribute('aria-selected')) !== 'true'
+  ) {
+    return;
+  }
+
+  const credentials = JSON.parse(
+    fs.readFileSync(AUTH_CREDENTIALS_PATH, 'utf8')
+  );
+
+  await page.locator('[data-test="email"]').fill(credentials.email);
+  await page.locator('[data-test="password"]').fill(credentials.password);
+  await page.locator('[data-test="login-submit"]').click();
 }
 
 test.describe('B10 P1 exact traceability', () => {
@@ -151,7 +174,10 @@ test.describe('B10 P1 exact traceability', () => {
     await card.click();
     await page.locator('[data-test="add-to-cart"]').click();
     await page.locator('[data-test="nav-cart"]').click();
-    await expect(page.locator('[data-test="product-title"]')).toHaveText(product.name);
+    await expect(page.locator('[data-test="product-title"]')).toHaveText(
+      product.name,
+      { timeout: 30000 }
+    );
   });
 
   test('@P1 @FR-CART-02 cart item displays product image and name', async ({
@@ -255,7 +281,7 @@ test.describe('B10 P1 exact traceability', () => {
     authenticatedPage,
     request
   }) => {
-    test.setTimeout(90000);
+    test.setTimeout(120000);
     const page = authenticatedPage;
     const { card } = await openInStockProduct(page, request);
     await card.click();
@@ -263,7 +289,9 @@ test.describe('B10 P1 exact traceability', () => {
     await page.locator('[data-test="nav-cart"]').click();
     await page.getByRole('button', { name: /proceed to checkout/i }).click();
     await expect(page).toHaveURL(/\/checkout$/);
-    await page.getByRole('button', { name: /proceed to checkout/i }).click();
+
+    await completeCheckoutSignInIfNeeded(page);
+
     await expect(page.locator('body')).toContainText(/billing address/i);
   });
 

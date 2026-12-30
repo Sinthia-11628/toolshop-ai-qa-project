@@ -4,14 +4,16 @@ const { test, expect } = require('@playwright/test');
 test.describe('Password Recovery Tests', () => {
 
   test.beforeEach(async ({ page }) => {
+    test.setTimeout(60000);
+
     await page.goto('/auth/forgot-password', {
       waitUntil: 'domcontentloaded',
       timeout: 60000
     });
 
     await expect(
-      page.getByText('Forgot Password', { exact: true })
-    ).toBeVisible();
+      page.getByRole('heading', { name: 'Forgot Password' })
+    ).toBeVisible({ timeout: 20000 });
   });
 
   test('Forgot Password page displays the email field and submit control', async ({ page }) => {

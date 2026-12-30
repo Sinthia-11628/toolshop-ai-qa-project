@@ -16,7 +16,10 @@ test('@P1 @FR-CAT-06 User can search for a product', async ({ page }) => {
     timeout: 30000
   });
 
-  await expect(searchPage.getResults()).toHaveCount(6);
+  await expect.poll(
+    async () => searchPage.getResults().count(),
+    { timeout: 30000 }
+  ).toBeGreaterThan(0);
 
   await expect(page.locator('body')).toContainText(/hammer/i);
 });

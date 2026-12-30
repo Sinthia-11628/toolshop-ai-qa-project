@@ -8,7 +8,7 @@ class HomePage {
   async navigate() {
     await this.page.goto(this.homeUrl, {
       waitUntil: 'domcontentloaded',
-      timeout: 60000
+      timeout: 90000
     });
   }
 }

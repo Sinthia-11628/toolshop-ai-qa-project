@@ -1,39 +1,29 @@
 const fs = require('fs/promises');
 const path = require('path');
 const { chromium } = require('@playwright/test');
+
+const { RegisterPage } = require('../src/pages/register.page');
 const { LoginPage } = require('../src/pages/login.page');
-const { AUTH_STATE_PATH } = require('../src/fixtures/auth-state');
+const { createUserData } = require('../src/fixtures/test-data');
+const {
+  AUTH_DIR,
+  AUTH_STATE_PATH,
+  AUTH_CREDENTIALS_PATH
+} = require('../src/fixtures/auth-state');
 
 module.exports = async config => {
-  // Never reuse a stale session from an earlier run.
-  await fs.rm(AUTH_STATE_PATH, { force: true });
+  await fs.rm(AUTH_DIR, { recursive: true, force: true });
+  await fs.mkdir(AUTH_DIR, { recursive: true });
 
-  const email = process.env.TEST_USER_EMAIL?.trim();
-  const password = process.env.TEST_USER_PASSWORD;
-  const hasEmail = Boolean(email);
-  const hasPassword = Boolean(password);
+  const chromiumProject = config.projects.find(
+    project => project.name === 'chromium'
+  );
 
-  // Allow public/UI/API tests to run before the owner configures the account.
-  // The authenticated-session smoke test is skipped in this state.
-  if (!hasEmail && !hasPassword) {
-    console.warn(
-      '[auth setup] TEST_USER_EMAIL and TEST_USER_PASSWORD are blank. Authenticated-session test will be skipped; other tests may run.'
-    );
-    return;
-  }
-
-  // A partially configured account is a configuration error, not a skip.
-  if (!hasEmail || !hasPassword) {
-    throw new Error(
-      '[auth setup] Configure BOTH TEST_USER_EMAIL and TEST_USER_PASSWORD in .env, or leave BOTH blank.'
-    );
-  }
-
-  await fs.mkdir(path.dirname(AUTH_STATE_PATH), { recursive: true });
-
-  const chromiumProject = config.projects.find(project => project.name === 'chromium');
   const baseURL =
-    (chromiumProject && chromiumProject.use.baseURL) || config.use.baseURL;
+    (chromiumProject && chromiumProject.use.baseURL) ||
+    config.use.baseURL ||
+    'https://practicesoftwaretesting.com';
+
   const browser = await chromium.launch();
 
   try {
@@ -41,41 +31,97 @@ module.exports = async config => {
 
     try {
       const page = await context.newPage();
-      const loginPage = new LoginPage(page);
-      await loginPage.navigate();
+      const userData = createUserData();
 
-      const loginResponsePromise = page.waitForResponse(
+      const registerPage = new RegisterPage(page);
+      await registerPage.navigate();
+
+      const registrationResponsePromise = page.waitForResponse(
         response =>
-          response.url().includes('/users/login') &&
+          response.url().includes('/users/register') &&
           response.request().method() === 'POST',
-        { timeout: 30000 }
-      );
-
-      await loginPage.login(email, password);
-      const loginResponse = await loginResponsePromise;
-      const status = loginResponse.status();
-
-      if (status === 401) {
-        console.warn(
-          '[auth setup] Login was rejected with HTTP 401. The authenticated-session smoke test will be skipped; other tests may run. Check the dedicated synthetic account credentials in your local .env. Credentials are not printed.'
-        );
-        return;
-      }
-
-      if (status !== 200) {
-        throw new Error(
-          `[auth setup] Login returned unexpected HTTP ${status}; expected HTTP 200.`
-        );
-      }
-
-      await page.waitForURL(
-        url => url.pathname === '/account' || url.pathname.startsWith('/account/'),
         { timeout: 60000 }
       );
 
+      await registerPage.register(userData);
+      const registrationResponse = await registrationResponsePromise;
+
+      if (registrationResponse.status() !== 201) {
+        throw new Error(
+          `[auth setup] Fresh account registration failed with HTTP ${registrationResponse.status()}.`
+        );
+      }
+
+      console.log('[auth setup] Fresh synthetic account registered successfully.');
+
+      // Some Toolshop builds establish a session immediately after successful
+      // registration. Do not force an already-authenticated user back to login.
+      await page.waitForTimeout(1000);
+
+      let currentPath = new URL(page.url()).pathname;
+      const alreadyAuthenticated =
+        currentPath === '/account' || currentPath.startsWith('/account/');
+
+      if (!alreadyAuthenticated) {
+        const loginPage = new LoginPage(page);
+        await loginPage.navigate();
+
+        const loginResponsePromise = page.waitForResponse(
+          response =>
+            response.url().includes('/users/login') &&
+            response.request().method() === 'POST',
+          { timeout: 60000 }
+        );
+
+        await loginPage.login(userData.email, userData.password);
+        const loginResponse = await loginResponsePromise;
+
+        if (loginResponse.status() !== 200) {
+          throw new Error(
+            `[auth setup] Login with the newly registered account failed with HTTP ${loginResponse.status()}.`
+          );
+        }
+
+        await page.waitForURL(
+          url =>
+            url.pathname === '/account' ||
+            url.pathname.startsWith('/account/'),
+          { timeout: 60000 }
+        );
+      } else {
+        console.log(
+          '[auth setup] Registration already established an authenticated account session; separate login skipped.'
+        );
+      }
+
+      currentPath = new URL(page.url()).pathname;
+      if (!(currentPath === '/account' || currentPath.startsWith('/account/'))) {
+        const bodyText = (await page.locator('body').innerText().catch(() => ''))
+          .replace(/\s+/g, ' ')
+          .slice(0, 500);
+
+        throw new Error(
+          `[auth setup] Expected authenticated account page, reached ${page.url()}. Page text: ${bodyText}`
+        );
+      }
+
       await context.storageState({ path: AUTH_STATE_PATH });
+      await fs.writeFile(
+        AUTH_CREDENTIALS_PATH,
+        JSON.stringify(
+          { email: userData.email, password: userData.password },
+          null,
+          2
+        ),
+        { encoding: 'utf8', mode: 0o600 }
+      );
+
       await fs.access(AUTH_STATE_PATH);
-      console.log('[auth setup] Login succeeded; temporary storage state was created.');
+      await fs.access(AUTH_CREDENTIALS_PATH);
+
+      console.log(
+        '[auth setup] Authenticated state and per-run credentials saved.'
+      );
     } finally {
       await context.close();
     }

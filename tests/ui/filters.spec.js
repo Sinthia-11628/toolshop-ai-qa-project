@@ -8,7 +8,9 @@ test('User can filter eco-friendly products', async ({ page }) => {
   const homePage = new HomePage(page);
   await homePage.navigate();
 
-  const ecoFilter = page.locator('[data-test="eco-friendly-filter"]');
+  const ecoFilter = page.getByRole('checkbox', {
+    name: 'Show only eco-friendly products'
+  });
   const productCards = page.locator('a[data-test^="product-"]');
 
   await expect(ecoFilter).toBeVisible();

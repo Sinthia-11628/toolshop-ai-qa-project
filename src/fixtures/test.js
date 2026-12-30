@@ -1,28 +1,83 @@
 const fs = require('fs');
 const { test: base, expect } = require('@playwright/test');
 const { ApiClient } = require('../api/client');
-const { AUTH_STATE_PATH } = require('./auth-state');
+const { LoginPage } = require('../pages/login.page');
+const {
+  AUTH_STATE_PATH,
+  AUTH_CREDENTIALS_PATH
+} = require('./auth-state');
 
 const test = base.extend({
   authenticatedPage: async ({ browser }, use, testInfo) => {
-    if (!fs.existsSync(AUTH_STATE_PATH)) {
+    if (!fs.existsSync(AUTH_CREDENTIALS_PATH)) {
       throw new Error(
-        'Authenticated state is unavailable. Configure TEST_USER_EMAIL and TEST_USER_PASSWORD in .env.'
+        'Authenticated test credentials are unavailable. Global setup must complete successfully.'
       );
     }
+
+    const credentials = JSON.parse(
+      fs.readFileSync(AUTH_CREDENTIALS_PATH, 'utf8')
+    );
 
     const baseURL =
       testInfo.project.use.baseURL ||
       process.env.BASE_URL ||
       'https://practicesoftwaretesting.com';
 
-    const context = await browser.newContext({
-      baseURL,
-      storageState: AUTH_STATE_PATH
-    });
+    const contextOptions = { baseURL };
+
+    if (fs.existsSync(AUTH_STATE_PATH)) {
+      contextOptions.storageState = AUTH_STATE_PATH;
+    }
+
+    const context = await browser.newContext(contextOptions);
 
     try {
-      await use(await context.newPage());
+      const page = await context.newPage();
+
+      // Verify the restored session in this browser engine. If the saved
+      // Chromium state is not accepted by Firefox/WebKit, authenticate in
+      // that browser context using the same fresh per-run account.
+      await page.goto('/account', {
+        waitUntil: 'domcontentloaded',
+        timeout: 60000
+      });
+
+      if (/\/auth\/login(?:\/|$)/.test(new URL(page.url()).pathname)) {
+        const loginPage = new LoginPage(page);
+        await loginPage.navigate();
+
+        const loginResponsePromise = page.waitForResponse(
+          response =>
+            response.url().includes('/users/login') &&
+            response.request().method() === 'POST',
+          { timeout: 60000 }
+        );
+
+        await loginPage.login(credentials.email, credentials.password);
+        const loginResponse = await loginResponsePromise;
+
+        if (loginResponse.status() !== 200) {
+          throw new Error(
+            `[authenticatedPage] Login failed in ${testInfo.project.name} with HTTP ${loginResponse.status()}.`
+          );
+        }
+
+        await page.waitForURL(
+          url =>
+            url.pathname === '/account' ||
+            url.pathname.startsWith('/account/'),
+          { timeout: 60000 }
+        );
+      }
+
+      if (!/\/account(?:\/|$)/.test(new URL(page.url()).pathname)) {
+        throw new Error(
+          `[authenticatedPage] Expected an authenticated account page in ${testInfo.project.name}, but reached ${page.url()}.`
+        );
+      }
+
+      await use(page);
     } finally {
       await context.close();
     }
