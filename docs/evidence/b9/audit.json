@@ -1,0 +1,1380 @@
+{
+  "homepage": {
+    "url": "https://practicesoftwaretesting.com/",
+    "tabs": [
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Documentation"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Testing Guide"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "🐛 Bug Hunting"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Practice Software Testing - Toolshop"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-home",
+        "ariaLabel": null,
+        "text": "Home"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "dataTest": "nav-categories",
+        "ariaLabel": null,
+        "text": "Categories"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-contact",
+        "ariaLabel": null,
+        "text": "Contact"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-sign-in",
+        "ariaLabel": null,
+        "text": "Sign in"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "language",
+        "dataTest": "language-select",
+        "ariaLabel": "Select language",
+        "text": "EN"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "course-promo-link",
+        "ariaLabel": null,
+        "text": "Explore courses"
+      },
+      {
+        "tag": "SELECT",
+        "type": null,
+        "id": "",
+        "dataTest": "sort",
+        "ariaLabel": "sort",
+        "text": "Name (A - Z) Name (Z - A) Price (High - Low) Price (Low - High) CO₂ Rating (A - E) CO₂ Rating (E - A"
+      },
+      {
+        "tag": "SPAN",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": "ngx-slider",
+        "text": "ngx-slider"
+      },
+      {
+        "tag": "SPAN",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": "ngx-slider-max",
+        "text": "ngx-slider-max"
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "id": "search-query",
+        "dataTest": "search-query",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "BUTTON",
+        "type": "reset",
+        "id": "",
+        "dataTest": "search-reset",
+        "ariaLabel": null,
+        "text": "X"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "submit",
+        "id": "",
+        "dataTest": "search-submit",
+        "ariaLabel": null,
+        "text": "Search"
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CAYZSJR5C6VKGENN01Z",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH760",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH761",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH762",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH763",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH764",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH765",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH766",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CAYZSJR5C6VKGENN020",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH767",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH768",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH769",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CB9QB5B8241Y5KXH76A",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "dataTest": "category-01MB1P7CAYZSJR5C6VKGENN021",
+        "ariaLabel": null,
+        "text": ""
+      }
+    ],
+    "violations": [
+      {
+        "id": "heading-order",
+        "impact": "moderate",
+        "help": "Heading levels should only increase by one",
+        "targets": [
+          {
+            "target": [
+              ".grid-title:nth-child(1)"
+            ],
+            "html": "<h4 _ngcontent-ng-c2621549667=\"\" class=\"grid-title\">",
+            "summary": "Fix any of the following:\n  Heading order invalid"
+          }
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          {
+            "target": [
+              "#language"
+            ],
+            "html": "<button _ngcontent-ng-c2913155081=\"\" id=\"language\" type=\"button\" data-test=\"language-select\" aria-label=\"Select language\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\" class=\"btn nav-link dropdown-toggle\">",
+            "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "help": "Document should have one main landmark",
+        "targets": [
+          {
+            "target": [
+              "html"
+            ],
+            "html": "<html lang=\"en\" data-beasties-container=\"\">",
+            "summary": "Fix all of the following:\n  Document does not have a main landmark"
+          }
+        ]
+      },
+      {
+        "id": "landmark-unique",
+        "impact": "moderate",
+        "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+        "targets": [
+          {
+            "target": [
+              ".navbar"
+            ],
+            "html": "<nav _ngcontent-ng-c2913155081=\"\" class=\"navbar navbar-expand-lg navbar-light bg-light\">",
+            "summary": "Fix any of the following:\n  The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+          }
+        ]
+      },
+      {
+        "id": "list",
+        "impact": "serious",
+        "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+        "targets": [
+          {
+            "target": [
+              ".checkbox:nth-child(2) > ul"
+            ],
+            "html": "<ul _ngcontent-ng-c2621549667=\"\">",
+            "summary": "Fix all of the following:\n  List element has direct children that are not allowed: fieldset"
+          },
+          {
+            "target": [
+              ".checkbox:nth-child(3) > ul"
+            ],
+            "html": "<ul _ngcontent-ng-c2621549667=\"\">",
+            "summary": "Fix all of the following:\n  List element has direct children that are not allowed: fieldset"
+          },
+          {
+            "target": [
+              ".checkbox:nth-child(4) > ul"
+            ],
+            "html": "<ul _ngcontent-ng-c2621549667=\"\">",
+            "summary": "Fix all of the following:\n  List element has direct children that are not allowed: fieldset"
+          }
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "targets": [
+          {
+            "target": [
+              ".p-2"
+            ],
+            "html": "<div data-test=\"notification-bar\" class=\"text-center p-2 bg-dark text-white\"> View the <a target=\"_blank\" href=\"https://testsmith-io.github.io/practice-software-testing/#/\" class=\"text-white\">Documentation</a> for this application.\n</div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".container[_ngcontent-ng-c2913155081=\"\"] > span[_ngcontent-ng-c2913155081=\"\"]"
+            ],
+            "html": "<span _ngcontent-ng-c2913155081=\"\">Practice Black Box Testing &amp; Bug Hunting</span>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "h1"
+            ],
+            "html": "<h1 _ngcontent-ng-c2621549667=\"\" class=\"visually-hidden\">Practice Software Testing - Toolshop</h1>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "p"
+            ],
+            "html": "<p _ngcontent-ng-c2621549667=\"\" class=\"lead\"><img _ngcontent-ng-c2621549667=\"\" fetchpriority=\"high\" width=\"2400\" height=\"1600\" alt=\"Banner\" src=\"../assets/img/barn-2400x1600.avif\" class=\"img-fluid\"></p>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".alert > span"
+            ],
+            "html": "<span _ngcontent-ng-c2621549667=\"\">Enjoyed testing this app? Level up with hands-on software testing courses.</span>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".alert-link"
+            ],
+            "html": "<a _ngcontent-ng-c2621549667=\"\" href=\"https://onlinecourses.testsmith.io/?utm_source=pst&amp;utm_medium=homepage&amp;utm_campaign=app_promo\" target=\"_blank\" rel=\"noopener\" data-test=\"course-promo-link\" class=\"alert-link ms-1\">Explore courses</a>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".grid-title:nth-child(1)"
+            ],
+            "html": "<h4 _ngcontent-ng-c2621549667=\"\" class=\"grid-title\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "form:nth-child(3)"
+            ],
+            "html": "<form _ngcontent-ng-c2621549667=\"\" novalidate=\"\" autocomplete=\"off\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".grid-title:nth-child(4)"
+            ],
+            "html": "<h4 _ngcontent-ng-c2621549667=\"\" class=\"grid-title\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "#filters > .input-group.mb-3"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"input-group mb-3\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".grid-title:nth-child(7)"
+            ],
+            "html": "<h4 _ngcontent-ng-c2621549667=\"\" class=\"grid-title\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "label[for=\"search-query\"]"
+            ],
+            "html": "<label _ngcontent-ng-c2621549667=\"\" for=\"search-query\" class=\"visually-hidden\">Search</label>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "#search-query"
+            ],
+            "html": "<input _ngcontent-ng-c2621549667=\"\" formcontrolname=\"query\" id=\"search-query\" data-test=\"search-query\" type=\"text\" class=\"form-control ng-pristine ng-invalid ng-touched\" placeholder=\"Search\" style=\"\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".grid-title:nth-child(10)"
+            ],
+            "html": "<h4 _ngcontent-ng-c2621549667=\"\" class=\"grid-title\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "h4:nth-child(12)"
+            ],
+            "html": "<h4 _ngcontent-ng-c2621549667=\"\">By category:</h4>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "fieldset:nth-child(13)"
+            ],
+            "html": "<fieldset _ngcontent-ng-c2621549667=\"\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "h4:nth-child(15)"
+            ],
+            "html": "<h4 _ngcontent-ng-c2621549667=\"\">By brand:</h4>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "fieldset:nth-child(16)"
+            ],
+            "html": "<fieldset _ngcontent-ng-c2621549667=\"\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "h4:nth-child(18)"
+            ],
+            "html": "<h4 _ngcontent-ng-c2621549667=\"\">Sustainability:</h4>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "fieldset:nth-child(19)"
+            ],
+            "html": "<fieldset _ngcontent-ng-c2621549667=\"\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "img[alt=\"Combination Pliers\"]"
+            ],
+            "html": "<img _ngcontent-ng-c2621549667=\"\" loading=\"lazy\" class=\"card-img-top\" alt=\"Combination Pliers\" src=\"assets/img/products/pliers01.avif\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(1) > .card-body"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-body\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(1) > .card-footer"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-footer\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "img[alt=\"Pliers\"]"
+            ],
+            "html": "<img _ngcontent-ng-c2621549667=\"\" loading=\"lazy\" class=\"card-img-top\" alt=\"Pliers\" src=\"assets/img/products/pliers02.avif\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(2) > .card-body"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-body\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(2) > .card-footer"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-footer\"><!----><span _ngcontent-ng-c2621549667=\"\" class=\"float-end text-muted\"><span _ngcontent-ng-c2621549667=\"\" data-test=\"product-price\">$12.01</span><!----></span></div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "img[alt=\"Bolt Cutters\"]"
+            ],
+            "html": "<img _ngcontent-ng-c2621549667=\"\" loading=\"lazy\" class=\"card-img-top\" alt=\"Bolt Cutters\" src=\"assets/img/products/pliers03.avif\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(3) > .card-body"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-body\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(3) > .card-footer"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-footer\"><!----><span _ngcontent-ng-c2621549667=\"\" class=\"float-end text-muted\"><span _ngcontent-ng-c2621549667=\"\" data-test=\"product-price\">$48.41</span><!----></span></div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "img[alt=\"Long Nose Pliers\"]"
+            ],
+            "html": "<img _ngcontent-ng-c2621549667=\"\" loading=\"lazy\" class=\"card-img-top\" alt=\"Long Nose Pliers\" src=\"assets/img/products/pliers04.avif\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(4) > .card-body"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-body\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(4) > .card-footer"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-footer\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "img[alt=\"Slip Joint Pliers\"]"
+            ],
+            "html": "<img _ngcontent-ng-c2621549667=\"\" loading=\"lazy\" class=\"card-img-top\" alt=\"Slip Joint Pliers\" src=\"assets/img/products/pliers05.avif\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(5) > .card-body"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-body\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(5) > .card-footer"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-footer\"><!----><span _ngcontent-ng-c2621549667=\"\" class=\"float-end text-muted\"><span _ngcontent-ng-c2621549667=\"\" data-test=\"product-price\">$9.17</span><!----></span></div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(6) > .card-img-wrapper.position-relative > .card-img-top[loading=\"lazy\"]"
+            ],
+            "html": "<img _ngcontent-ng-c2621549667=\"\" loading=\"lazy\" class=\"card-img-top\" alt=\"Claw Hammer with Shock Reduction Grip\" src=\"assets/img/products/hammer01.avif\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(6) > .card-body"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-body\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(6) > .card-footer"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-footer\"><!----><span _ngcontent-ng-c2621549667=\"\" class=\"float-end text-muted\"><span _ngcontent-ng-c2621549667=\"\" data-test=\"product-price\">$13.41</span><!----></span></div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "img[alt=\"Hammer\"]"
+            ],
+            "html": "<img _ngcontent-ng-c2621549667=\"\" loading=\"lazy\" class=\"card-img-top\" alt=\"Hammer\" src=\"assets/img/products/hammer02.avif\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(7) > .card-body"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-body\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(7) > .card-footer"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-footer\"><!----><span _ngcontent-ng-c2621549667=\"\" class=\"float-end text-muted\"><span _ngcontent-ng-c2621549667=\"\" data-test=\"product-price\">$12.58</span><!----></span></div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "img[alt=\"Claw Hammer\"]"
+            ],
+            "html": "<img _ngcontent-ng-c2621549667=\"\" loading=\"lazy\" class=\"card-img-top\" alt=\"Claw Hammer\" src=\"assets/img/products/hammer03.avif\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(8) > .card-body"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-body\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(8) > .card-footer"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-footer\"><!----><span _ngcontent-ng-c2621549667=\"\" class=\"float-end text-muted\"><span _ngcontent-ng-c2621549667=\"\" data-test=\"product-price\">$11.48</span><!----></span></div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "img[alt=\"Thor Hammer\"]"
+            ],
+            "html": "<img _ngcontent-ng-c2621549667=\"\" loading=\"lazy\" class=\"card-img-top\" alt=\"Thor Hammer\" src=\"assets/img/products/hammer04.avif\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(9) > .card-body"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-body\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".card:nth-child(9) > .card-footer"
+            ],
+            "html": "<div _ngcontent-ng-c2621549667=\"\" class=\"card-footer\"><!----><span _ngcontent-ng-c2621549667=\"\" class=\"float-end text-muted\"><span _ngcontent-ng-c2621549667=\"\" data-test=\"product-price\">$11.14</span><!----></span></div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          }
+        ]
+      }
+    ]
+  },
+  "login": {
+    "url": "https://practicesoftwaretesting.com/auth/login",
+    "tabs": [
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Documentation"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Testing Guide"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "🐛 Bug Hunting"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Practice Software Testing - Toolshop"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-home",
+        "ariaLabel": null,
+        "text": "Home"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "dataTest": "nav-categories",
+        "ariaLabel": null,
+        "text": "Categories"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-contact",
+        "ariaLabel": null,
+        "text": "Contact"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-sign-in",
+        "ariaLabel": null,
+        "text": "Sign in"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "language",
+        "dataTest": "language-select",
+        "ariaLabel": "Select language",
+        "text": "EN"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": "Sign in with Google",
+        "text": "Sign in with Google"
+      },
+      {
+        "tag": "INPUT",
+        "type": "email",
+        "id": "email",
+        "dataTest": "email",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "password",
+        "id": "password",
+        "dataTest": "password",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "submit",
+        "id": "",
+        "dataTest": "login-submit",
+        "ariaLabel": "Login",
+        "text": "Login"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "register-link",
+        "ariaLabel": "Register your account",
+        "text": "Register your account"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "forgot-password-link",
+        "ariaLabel": "Forgot your Password?",
+        "text": "Forgot your Password?"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "footer-learn-courses",
+        "ariaLabel": null,
+        "text": "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "footer-learn-spector",
+        "ariaLabel": null,
+        "text": "API Spector Open-source API testing, mocking and contract testing"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "footer-learn-github",
+        "ariaLabel": null,
+        "text": "GitHub Source code, issues and contributions"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Privacy Policy"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Barn Images"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Unsplash"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": "chat-toggle",
+        "ariaLabel": "Open chat",
+        "text": "Open chat"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "dataTest": "live-activity-toggle",
+        "ariaLabel": "Show live shop activity",
+        "text": "Show live shop activity"
+      },
+      {
+        "tag": "BODY",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "View the Documentation for this application. Practice Black Box Testing & Bug Hunting Testing Guide "
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Documentation"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Testing Guide"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "🐛 Bug Hunting"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Practice Software Testing - Toolshop"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-home",
+        "ariaLabel": null,
+        "text": "Home"
+      }
+    ],
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "targets": [
+          {
+            "target": [
+              ".btn-outline-secondary"
+            ],
+            "html": "<button type=\"button\" class=\"btn btn-outline-secondary\">",
+            "summary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          }
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          {
+            "target": [
+              "#language"
+            ],
+            "html": "<button _ngcontent-ng-c2913155081=\"\" id=\"language\" type=\"button\" data-test=\"language-select\" aria-label=\"Select language\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\" class=\"btn nav-link dropdown-toggle\">",
+            "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "help": "Document should have one main landmark",
+        "targets": [
+          {
+            "target": [
+              "html"
+            ],
+            "html": "<html lang=\"en\" data-beasties-container=\"\">",
+            "summary": "Fix all of the following:\n  Document does not have a main landmark"
+          }
+        ]
+      },
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "help": "Page should contain a level-one heading",
+        "targets": [
+          {
+            "target": [
+              "html"
+            ],
+            "html": "<html lang=\"en\" data-beasties-container=\"\">",
+            "summary": "Fix all of the following:\n  Page must have a level-one heading"
+          }
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "targets": [
+          {
+            "target": [
+              ".p-2"
+            ],
+            "html": "<div data-test=\"notification-bar\" class=\"text-center p-2 bg-dark text-white\"> View the <a target=\"_blank\" href=\"https://testsmith-io.github.io/practice-software-testing/#/\" class=\"text-white\">Documentation</a> for this application.\n</div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".container > span"
+            ],
+            "html": "<span _ngcontent-ng-c2913155081=\"\">Practice Black Box Testing &amp; Bug Hunting</span>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "h3"
+            ],
+            "html": "<h3 _ngcontent-ng-c713820125=\"\">Login</h3>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".separator"
+            ],
+            "html": "<div _ngcontent-ng-c713820125=\"\" aria-label=\"Alternative login methods\" class=\"separator\">or use</div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".mb-3[_ngcontent-ng-c713820125=\"\"]:nth-child(1)"
+            ],
+            "html": "<div _ngcontent-ng-c713820125=\"\" class=\"mb-3\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "label[for=\"password\"]"
+            ],
+            "html": "<label _ngcontent-ng-c713820125=\"\" for=\"password\">Password *</label>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "#password"
+            ],
+            "html": "<input class=\"form-control\" id=\"password\" type=\"password\" placeholder=\"Your password\" data-test=\"password\" aria-invalid=\"false\" style=\"\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".col-lg-6 > .input-group.mb-3[_ngcontent-ng-c713820125=\"\"]"
+            ],
+            "html": "<div _ngcontent-ng-c713820125=\"\" class=\"input-group mb-3\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "url": "https://practicesoftwaretesting.com/contact",
+    "tabs": [
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Documentation"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Testing Guide"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "🐛 Bug Hunting"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Practice Software Testing - Toolshop"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-home",
+        "ariaLabel": null,
+        "text": "Home"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "dataTest": "nav-categories",
+        "ariaLabel": null,
+        "text": "Categories"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-contact",
+        "ariaLabel": null,
+        "text": "Contact"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-sign-in",
+        "ariaLabel": null,
+        "text": "Sign in"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "language",
+        "dataTest": "language-select",
+        "ariaLabel": "Select language",
+        "text": "EN"
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "id": "first_name",
+        "dataTest": "first-name",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "id": "last_name",
+        "dataTest": "last-name",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "email",
+        "id": "email",
+        "dataTest": "email",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "SELECT",
+        "type": null,
+        "id": "subject",
+        "dataTest": "subject",
+        "ariaLabel": null,
+        "text": "Select a subject * Customer service Webmaster Return Payments Warranty Status of my order"
+      },
+      {
+        "tag": "TEXTAREA",
+        "type": null,
+        "id": "message",
+        "dataTest": "message",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "file",
+        "id": "attachment",
+        "dataTest": "attachment",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "INPUT",
+        "type": "submit",
+        "id": "",
+        "dataTest": "contact-submit",
+        "ariaLabel": null,
+        "text": ""
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "footer-learn-courses",
+        "ariaLabel": null,
+        "text": "Learn Test Automation Hands-on courses for Playwright, Robot Framework, APIs and more"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "footer-learn-spector",
+        "ariaLabel": null,
+        "text": "API Spector Open-source API testing, mocking and contract testing"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "footer-learn-github",
+        "ariaLabel": null,
+        "text": "GitHub Source code, issues and contributions"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Privacy Policy"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Barn Images"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Unsplash"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": "chat-toggle",
+        "ariaLabel": "Open chat",
+        "text": "Open chat"
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "dataTest": "live-activity-toggle",
+        "ariaLabel": "Show live shop activity",
+        "text": "Show live shop activity"
+      },
+      {
+        "tag": "BODY",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "View the Documentation for this application. Practice Black Box Testing & Bug Hunting Testing Guide "
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Documentation"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Testing Guide"
+      },
+      {
+        "tag": "BUTTON",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "🐛 Bug Hunting"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": null,
+        "ariaLabel": null,
+        "text": "Practice Software Testing - Toolshop"
+      },
+      {
+        "tag": "A",
+        "type": null,
+        "id": "",
+        "dataTest": "nav-home",
+        "ariaLabel": null,
+        "text": "Home"
+      }
+    ],
+    "violations": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "targets": [
+          {
+            "target": [
+              "#language"
+            ],
+            "html": "<button _ngcontent-ng-c2913155081=\"\" id=\"language\" type=\"button\" data-test=\"language-select\" aria-label=\"Select language\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\" class=\"btn nav-link dropdown-toggle\">",
+            "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+          }
+        ]
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "help": "Document should have one main landmark",
+        "targets": [
+          {
+            "target": [
+              "html"
+            ],
+            "html": "<html lang=\"en\" data-beasties-container=\"\">",
+            "summary": "Fix all of the following:\n  Document does not have a main landmark"
+          }
+        ]
+      },
+      {
+        "id": "page-has-heading-one",
+        "impact": "moderate",
+        "help": "Page should contain a level-one heading",
+        "targets": [
+          {
+            "target": [
+              "html"
+            ],
+            "html": "<html lang=\"en\" data-beasties-container=\"\">",
+            "summary": "Fix all of the following:\n  Page must have a level-one heading"
+          }
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "help": "All page content should be contained by landmarks",
+        "targets": [
+          {
+            "target": [
+              ".p-2"
+            ],
+            "html": "<div data-test=\"notification-bar\" class=\"text-center p-2 bg-dark text-white\"> View the <a target=\"_blank\" href=\"https://testsmith-io.github.io/practice-software-testing/#/\" class=\"text-white\">Documentation</a> for this application.\n</div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".container > span"
+            ],
+            "html": "<span _ngcontent-ng-c2913155081=\"\">Practice Black Box Testing &amp; Bug Hunting</span>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              "h3"
+            ],
+            "html": "<h3>Contact</h3>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".row > .row:nth-child(1)"
+            ],
+            "html": "<div class=\"row\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".col-md-12"
+            ],
+            "html": "<div class=\"col-md-12\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".form-group.mb-3:nth-child(2)"
+            ],
+            "html": "<div class=\"form-group mb-3\"><label for=\"message\" class=\"form-label\">Message *</label><div class=\"col-sm-12\"><textarea formcontrolname=\"message\" id=\"message\" data-test=\"message\" rows=\"5\" class=\"form-control ng-pristine ng-invalid ng-touched\" style=\"\">              </textarea></div><!----></div>",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          },
+          {
+            "target": [
+              ".row:nth-child(2) > .form-group.mb-3:nth-child(3)"
+            ],
+            "html": "<div class=\"form-group mb-3\">",
+            "summary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+          }
+        ]
+      }
+    ]
+  }
+}
